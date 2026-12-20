@@ -1,0 +1,133 @@
+.policies, .operations, .checkout { width:var(--measure); margin:auto; color:var(--ink); padding:clamp(3rem,6vw,6rem) 0; }
+.document-lead, .ops-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2rem;
+  border-bottom:1px solid var(--line);
+  padding-bottom:clamp(2rem,4vw,4rem);
+  margin-bottom:clamp(2rem,4vw,4rem);
+}
+.document-lead h1, .ops-heading h1, .checkout h1 {
+  font:800 clamp(2.2rem,4.7vw,4.1rem)/1.08 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+.document-lead p { margin-top:1rem; color:var(--secondary); max-width:68ch; line-height:1.7; }
+.reading-layout { display:grid; grid-template-columns:minmax(13rem,1fr) minmax(0,2.65fr); gap:8%; }
+.reading-layout nav { position:sticky; top:6rem; align-self:start; max-height:calc(100svh - 8rem); overflow:auto; padding-right:.8rem; }
+.reading-layout nav strong { display:block; margin-bottom:.85rem; }
+.reading-layout nav a { display:block; font-size:.9rem; line-height:1.5; padding:.52rem 0; color:var(--secondary); }
+.reading-layout nav a:hover, .reading-layout nav a:focus { color:var(--action); text-decoration:underline; }
+.policy-text { color:#394254; font-size:1.02rem; line-height:1.8; overflow-wrap:anywhere; }
+.policy-text > * + * { margin-top:2.4rem; border-top:1px solid var(--line); padding-top:2.4rem; }
+.policy-text h2 { font-size:clamp(1.4rem,2.2vw,2rem); line-height:1.25; letter-spacing:-.035em; align-items:baseline; gap:.8rem; scroll-margin-top:7rem; }
+.policy-text h2 > span:first-child { font:700 .95rem 'Plus Jakarta Sans',sans-serif; color:var(--action); background:none; flex-shrink:0; width:auto; height:auto; }
+.policy-text h2:target { color:var(--action); }
+.policy-text table { min-width:39rem; font-size:.89rem; line-height:1.6; }
+.policy-text a, .request-page a { color:var(--action); text-underline-offset:.22em; text-decoration:underline; }
+.policy-text pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+#privacyRequestFormCard, #privacyRequestSuccessCard, .request-page .grid > div:last-child > div {
+  padding:0; border:none; border-radius:0; box-shadow:none;
+}
+.request-page .grid { gap:clamp(2rem,5vw,5rem); }
+.request-page h2 { font-size:1.6rem; letter-spacing:-.03em; }
+.request-page h3 { font-size:1.1rem; }
+.request-page .grid > div:last-child :is(p,li) { font-size:.92rem; line-height:1.65; }
+#privacyRequestForm label, #gcashProofForm label { font-size:.89rem; color:var(--ink); font-weight:700; text-transform:none; letter-spacing:0; }
+#privacyRequestForm :is(input,textarea,select), #gcashProofForm input {
+  font-size:1rem; padding:.8rem; border-radius:.6rem; border:1px solid #cdd3de; background:white; min-width:0;
+}
+#privacyRequestForm :focus, #gcashProofForm :focus { outline:2px solid var(--action); outline-offset:2px; }
+#privacyRequestSubmitBtn, #gcashProofForm button, .checkout button.btn-animation {
+  font-size:.94rem; border-radius:.65rem; font-weight:700; letter-spacing:0; text-transform:none;
+  box-shadow:none; padding:.9rem 1.3rem;
+}
+#privacyRequestSubmitBtn, #gcashProofForm button, .checkout button.bg-brand { background:var(--action); color:white; }
+#privacyRequestSubmitBtn:hover, #gcashProofForm button:hover, .checkout button.bg-brand:hover { background:#073bbd; }
+.checkout:not(.guest-result) { display:grid; grid-template-columns:1.4fr 1fr; align-items:center; gap:7%; }
+.checkout:not(.guest-result) .result-copy { grid-row:1; min-width:0; }
+.checkout h1 { font-size:clamp(2.3rem,4.6vw,4.25rem); }
+.result-copy > * + * { margin-top:1.5rem; }
+.result-copy p { margin-inline:0; color:var(--secondary); line-height:1.65; overflow-wrap:anywhere; }
+.result-copy > [role=status], .result-copy > div > h1 + p { font-size:1.08rem; }
+.result-copy > p:last-child { font-size:.88rem; }
+.result-copy > .flex { justify-content:start; }
+.result-copy [id$=TxnId] { white-space:normal; overflow-wrap:anywhere; }
+.result-copy [id$=Amount] { color:var(--ink); }
+.result-copy [id$=Summary] strong:not(:empty) { display:block; padding-top:1rem; font-size:1.65rem; }
+#cancelIconWrap { margin:0; width:3rem; height:3rem; display:grid; place-items:center; font-size:1.3rem; border-radius:.8rem; }
+.guest-result {
+  width:min(100%,29rem); border-top:5px solid var(--action); padding:clamp(1.4rem,4vw,2.5rem);
+  box-shadow:0 1px 0 #ccd3e1,0 5px 0 white,0 6px 0 #dde2eb,0 18px 42px -16px #142d6240;
+}
+.guest-result .checkout-logo { margin-bottom:2rem; }
+.guest-result h1 { font-size:clamp(1.85rem,6vw,2.6rem); }
+.guest-result .result-copy > p:last-child { padding-top:1.4rem; border-top:1px dashed #b6becc; }
+.modal-backdrop > [role=dialog] { border-radius:1rem; box-shadow:0 20px 64px #142d6230; }
+#gcashModal > [role=dialog] { max-height:92svh; overflow-y:auto; max-width:48rem; }
+#gcashModal .grid > div:first-child { background:white; }
+#gcashModal .grid > * { min-width:0; padding:clamp(1rem,3vw,2rem); }
+#gcashProofForm label[for=gcashSenderName], #gcashProofForm label[for=gcashReferenceNumber] { margin-bottom:-.65rem; }
+#gcashAmountDue { font-size:1.6rem; }
+#gcashModal img { height:auto; }
+.ops-heading { gap:1.5rem; margin-bottom:2rem; padding-bottom:2rem; }
+.ops-heading h1 { font-size:clamp(2rem,4vw,3.3rem); }
+.ops-heading > div:nth-child(2) { flex:1; }
+.operations .admin-nav, .operations .shadow-sm { background:white; box-shadow:none; border-radius:.75rem; }
+.operations .admin-nav-item.active { background:var(--action); }
+.operations .rounded-3xl { border-radius:.85rem; padding:clamp(.9rem,2vw,1.5rem); }
+.operations :is(input,select,textarea) { min-width:0; max-width:100%; }
+.operations .grid > * { min-width:0; }
+.operations .btn-animation { text-transform:none; letter-spacing:0; }
+@media (max-width:800px) {
+  .reading-layout, .checkout:not(.guest-result) { grid-template-columns:100%; gap:2.5rem; }
+  .reading-layout nav { position:static; max-height:none; border-bottom:1px solid var(--line); padding-bottom:1rem; }
+  .reading-layout nav a { display:inline-block; padding:.4rem 1rem .4rem 0; }
+  .checkout:not(.guest-result) .result-copy { grid-row:auto; }
+  .document-lead, .ops-heading { flex-wrap:wrap; }
+  .document-lead > div:first-child { flex-basis:100%; }
+  .ops-heading > div:nth-child(2) { flex-basis:60%; }
+
+  .operations .admin-nav { position:static; }
+}
+
+.reading-layout nav button { display:none; }
+@media (max-width:800px) {
+  .reading-layout nav strong { display:none; }
+  .reading-layout nav button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; font-weight:700; color:var(--action); }
+  .reading-layout nav button::after { content:'+'; font-size:1.4rem; }
+  .reading-layout nav button[aria-expanded=true]::after { content:'−'; }
+  .reading-layout nav button[aria-expanded=false] + div { display:none; }
+  .reading-layout nav a { display:block; padding-block:.75rem; }
+}
+
+/* Editorial photography stays clear of forms, QR codes and receipts. */
+.studio-photo { width:min(100%,26rem); height:auto; border-radius:1rem; object-fit:cover; justify-self: center; flex: none; }
+.account-intro .studio-photo { width: min(23%, 10rem); }
+.document-lead .studio-photo { width: clamp(10rem, 17vw, 14rem); }
+.ops-heading .studio-photo { width: 6rem; }
+.guest-result .studio-photo { width: 7rem; margin-bottom: 1.4rem; }
+#gcashModal .studio-photo { width: 4rem; margin-right:1rem; }
+#gcashModal button[aria-label="Close"] { flex:none; margin-left:auto; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .studio-photo { transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+  .studio-photo:hover { transform: translateY(-3px); }
+}
+@media (max-width:900px) {
+  #accessArt { position:absolute; width:4rem; top:1.4rem; right:0; }
+}
+@media (max-width:800px) {
+  .document-lead .studio-photo { order:-1; width:7rem; }
+  .ops-heading .studio-photo { width:4.5rem; }
+  .checkout:not(.guest-result) .studio-photo { width:100%; aspect-ratio: 5/2; justify-self:start; }
+  #gcashModal .studio-photo { width:3rem; margin-right:.6rem; }
+  #gcashModal [role=dialog] > div:first-child { padding-inline:1rem; }
+}
+@media (max-width:740px) {
+  #signedOutPanel .studio-photo { width:100%; aspect-ratio: 4/3; }
+}
+
+#accessArt { box-shadow:0 8px 26px -14px #3f29184d; }
+@media (min-width:901px) { #accessArt { aspect-ratio:4/5; } }
+@media (min-width:801px) { .document-lead .studio-photo { aspect-ratio:4/3; } }

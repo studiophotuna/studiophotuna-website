@@ -57,12 +57,12 @@
                 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
                 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16',
               },
-              purple: '#0c66e4',
-              'purple-dark': '#0a52b8',
+              purple: '#104ae5',
+              'purple-dark': '#073bbd',
               brand: {
-                DEFAULT: '#0c66e4',
+                DEFAULT: '#104ae5',
                 50: '#eaf2fe', 100: '#d3e4fd', 200: '#a8c9fb', 300: '#7aadf7', 400: '#3d89ef',
-                500: '#0c66e4', 600: '#0a52b8', 700: '#083e8c', 800: '#062b61', 900: '#041b3d', 950: '#020f22',
+                500: '#104ae5', 600: '#073bbd', 700: '#083e8c', 800: '#062b61', 900: '#041b3d', 950: '#020f22',
               },
               navy: {
                 DEFAULT: '#0b1220',
@@ -92,10 +92,10 @@
         --grey: #f4f5f8;
         --line: #dedfe6;
         --warm: #f9f7f3;
-        --purple: #0c66e4;
-        --purple-dark: #0a52b8;
-        --brand: #0c66e4;
-        --brand-dark: #0a52b8;
+        --purple: #104ae5;
+        --purple-dark: #073bbd;
+        --brand: #104ae5;
+        --brand-dark: #073bbd;
         --white: #ffffff;
         --shadow: 0 30px 90px rgba(17, 24, 39, 0.12);
       }
@@ -179,7 +179,7 @@
         border-radius: 999px;
       }
       .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #0c66e4;
+        background: #104ae5;
       }
       .reveal {
         opacity: 0;
@@ -212,7 +212,7 @@
         transform: translateX(-50%);
         width: 120px;
         height: 2px;
-        background: #0c66e4;
+        background: #104ae5;
         border-radius: 999px;
       }
       /* Smooth hover lift for cards */
@@ -370,7 +370,7 @@
         background: #8b92a6;
       }
       .flow-step-dot.active::before {
-        background: #0c66e4;
+        background: #104ae5;
         width: 1.15rem;
       }
 
@@ -384,13 +384,13 @@
          large surfaces -- the site stays white/navy/electric-blue, this is
          emphasis only. */
       .gradient-accent-text {
-        color: #0c66e4;
+        color: #104ae5;
       }
       .gradient-accent-bg {
-        background: #0c66e4;
+        background: #104ae5;
       }
       .gradient-accent-ring {
-        background: #0c66e4;
+        background: #104ae5;
         padding: 1.5px;
         border-radius: inherit;
       }
@@ -415,7 +415,7 @@
       .btn-secondary:hover { background: #f4f5f8; }
       .btn-ghost {
         display: inline-flex; align-items: center; gap: 0.375rem;
-        color: #0c66e4; font-weight: 700; font-size: 0.875rem;
+        color: #104ae5; font-weight: 700; font-size: 0.875rem;
         transition: gap 0.2s ease;
       }
       .btn-ghost:hover { gap: 0.625rem; }
@@ -465,7 +465,7 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
       .card-faq.is-open {
-        border-color: #0c66e4;
+        border-color: #104ae5;
         box-shadow: 0 8px 24px rgba(12, 102, 228, 0.1);
       }
 
@@ -751,7 +751,7 @@
         position: absolute;
         width: 9rem;
         height: 4.5rem;
-        border: 2.2rem solid #0c66e4;
+        border: 2.2rem solid #104ae5;
         border-bottom: none;
         border-radius: 9rem 9rem 0 0;
         pointer-events: none;
@@ -894,20 +894,6 @@
         transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      /* Resources dropdown. Opens on hover for pointers and on focus for
-         keyboards; the menu's own padding-top bridges the gap to the trigger
-         so the pointer never crosses dead space on the way down. */
-      .nav-group:hover .nav-group-menu,
-      .nav-group:focus-within .nav-group-menu {
-        display: block;
-      }
-      .nav-group:hover .nav-group-trigger i,
-      .nav-group:focus-within .nav-group-trigger i {
-        transform: rotate(180deg);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .nav-group-trigger i { transition: none; }
-      }
       .site-header.header-hidden {
         transform: translateY(calc(-100% - 1.5rem));
       }
@@ -973,16 +959,21 @@
       [data-step].is-done .step-dot { background: #2563eb; }
     </style>
 
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/finishing.css" />
+    <script src="/motion.js" defer></script>
   </head>
   <body class="bg-white text-[#5f6678] font-sans overflow-x-hidden custom-scrollbar" data-view="payment-guest-cancel">
 
     <main class="min-h-screen flex items-center justify-center px-6">
-      <div class="max-w-md w-full mx-auto text-center space-y-5">
-        <div class="w-20 h-20 rounded-full bg-brand/10 text-brand flex items-center justify-center text-3xl mx-auto">
-          <i class="fa-solid fa-circle-info"></i>
-        </div>
-        <h1 class="h1-display text-title text-3xl sm:text-4xl">Payment Cancelled</h1>
+      <div class="checkout guest-result">
+        <img class="checkout-logo" src="/logo-dark.png" width="120" height="37" alt="Studio Photuna">
+        <img class="studio-photo" src="/studio-stopped.webp" width="640" height="640" alt="">
+        <div class="result-copy">
+
+          <h1 class="h1-display text-title text-3xl sm:text-4xl">Payment Cancelled</h1>
         <p class="text-body text-base">No charge was made. You may now close this window.</p>
+        </div>
       </div>
 
     </main>

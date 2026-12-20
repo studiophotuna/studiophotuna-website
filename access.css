@@ -1,0 +1,123 @@
+/* Shared access dialog and private account workspace */
+html:has(#authModal[open]) { overflow: hidden; }
+#authModal {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: #101116;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+#authModal::backdrop { background: white; }
+.access-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem max(6vw, (100vw - 78rem)/2);
+  border-bottom: 1px solid #e6e8ec;
+}
+.access-bar button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2f5f9;
+  font: 1.65rem Arial,sans-serif;
+}
+.access-bar button:hover { background: #e7edfa; }
+.access-body {
+  width: min(90%,68rem);
+  min-height: calc(100% - 77px);
+  margin: auto;
+  padding-block: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 12%;
+}
+#authFormPanel { min-width: 0; }
+#authHeading { font-size: clamp(2.1rem,3.6vw,3.25rem); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; }
+.access-switch { display: flex; margin: 1rem 0; border-bottom: 1px solid #dce1ea; }
+.access-switch button { flex: 1; padding: .85rem; color: #535a66; font-size: .95rem; font-weight: 700; border-bottom: 2px solid transparent; }
+.access-switch [aria-pressed=true] { color:#104ae5; border-color: currentColor; }
+#authModal :focus-visible, #settings input:focus { outline: 2px solid #104ae5; outline-offset: 2px; }
+#authForm :is(#authName, #authEmail, div:has(> #authPassword)), #settings input {
+  height: 48px;
+  border: 1px solid #cdd3de;
+  border-radius: .65rem;
+  font-size: 1rem;
+  color: #101116;
+}
+#authForm #authPassword { font-size: 1rem; min-width: 0; }
+#authForm #authPassword:focus { outline:none; }
+#authForm div:has(> #authPassword:focus) { outline: 2px solid #104ae5; outline-offset: 2px; }
+#authForm :is(label:not(#authConsent), #authPasswordToggle), #settings label { font-size:.875rem; font-weight:700; text-transform:none; letter-spacing:0; color:#101116; }
+#authForm input::placeholder { color:#717987; }
+#authForm a, #authForgotLink button, #googleAccess a { color:#104ae5; }
+#authConsent, #googleAccess p, #signupProgressSteps { color:#535a66; }
+#googleAccess p { font-size:.8rem; margin-top:1rem; }
+#authSubmit, #settings button, #renewalBannerBtn {
+  padding: .85rem 1rem;
+  font-size: .95rem;
+  line-height: 1.3;
+  font-weight: 700;
+  background:#104ae5;
+  text-transform:none;
+  border-radius:.65rem;
+  box-shadow:none;
+  transform:none;
+}
+#authSubmit:enabled:hover, #settings button:hover, #renewalBannerBtn:hover { background:#073bbd; }
+#authMessage { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion:reduce) { #authModal * { transition:none; } }
+#signedOutPanel.hidden { display:none; }
+#signedOutPanel .new-account { background:white; color:#104ae5; padding-inline:0; }
+#signedOutPanel .new-account:hover { text-decoration:underline; }
+#accountPanel { overflow-wrap:anywhere; }
+#accountPanel .account-intro, #accountPanel .identity { display:flex; align-items:center; gap:1.5rem; }
+#accountPanel .account-intro { justify-content: space-between; padding-bottom:2rem; }
+.account-intro nav { display:flex; gap:.9rem 1.5rem; flex-wrap:wrap; margin-top:1.5rem; font-size: .94rem; font-weight:700; color:#104ae5; }
+.account-intro a:hover { text-decoration:underline; }
+#accountPanel > :is(.identity,#billingHistoryPanel,#accountDevicesPanel,#settings,.delete-section) {
+  border:0;
+  border-radius:0;
+  border-top:1px solid #e6e8ec;
+  padding:2.5rem 0;
+  scroll-margin-top:5rem;
+}
+#avatarPreview { border-radius:50%; color:#104ae5; background:#edf3ff; }
+#accountPanel label[for=avatarInput] { text-transform:none; font-size:.8rem; letter-spacing:0; }
+#accountPanel h3 { font-size:1.55rem; }
+#accountPanel .account-grid { gap:1.8rem; padding-bottom:2.5rem; grid-template-columns:repeat(3,1fr); }
+#accountPanel .account-card { padding:0; border:0; background:white; min-width:0; }
+#accountPanel small { text-transform:none; font-size:.875rem; font-weight:600; color:#535a66; }
+#accountPanel :is(#billingHistoryPanel,#accountDevicesPanel) p { font-size:.92rem; }
+#settings { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+#settings h3 { border:0; }
+#settings > div { padding:0; min-width:0; }
+#accountPanel .delete-section button { text-transform:none; font-size:.9rem; letter-spacing:0; }
+@media (max-width:900px) {
+  .access-body { display:block; width:min(88%,28rem); position:relative; padding-block:1.5rem; }
+  .access-bar { padding-block:.7rem; }
+  .access-bar img { width:105px; }
+  #authHeading { max-width:calc(100% - 4.5rem); font-size:clamp(1.9rem,7.6vw,2.25rem); min-height:4.4rem; display:flex; align-items:center; }
+  .access-switch { margin:1rem 0; }
+  #accountPanel .account-grid { grid-template-columns:1fr 1fr; }
+  #accountPanel .identity { flex-direction:column; }
+  #settings { grid-template-columns:100%; gap:3rem; }
+  #signupProgressSteps { font-size:.65rem; }
+}
+#signupProgress { margin-bottom: 1rem; }
+#authForm > * + * { margin-top: .85rem; }
+#accountPanel #settings > div { padding-top:0; }
+@media (max-height:760px) {
+  .access-body { padding-block:1rem; }
+  .access-switch { margin:.75rem 0; }
+  #authForm > * + * { margin-top:.7rem; }
+}

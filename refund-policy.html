@@ -57,12 +57,12 @@
                 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
                 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16',
               },
-              purple: '#0c66e4',
-              'purple-dark': '#0a52b8',
+              purple: '#104ae5',
+              'purple-dark': '#073bbd',
               brand: {
-                DEFAULT: '#0c66e4',
+                DEFAULT: '#104ae5',
                 50: '#eaf2fe', 100: '#d3e4fd', 200: '#a8c9fb', 300: '#7aadf7', 400: '#3d89ef',
-                500: '#0c66e4', 600: '#0a52b8', 700: '#083e8c', 800: '#062b61', 900: '#041b3d', 950: '#020f22',
+                500: '#104ae5', 600: '#073bbd', 700: '#083e8c', 800: '#062b61', 900: '#041b3d', 950: '#020f22',
               },
               navy: {
                 DEFAULT: '#0b1220',
@@ -92,10 +92,10 @@
         --grey: #f4f5f8;
         --line: #dedfe6;
         --warm: #f9f7f3;
-        --purple: #0c66e4;
-        --purple-dark: #0a52b8;
-        --brand: #0c66e4;
-        --brand-dark: #0a52b8;
+        --purple: #104ae5;
+        --purple-dark: #073bbd;
+        --brand: #104ae5;
+        --brand-dark: #073bbd;
         --white: #ffffff;
         --shadow: 0 30px 90px rgba(17, 24, 39, 0.12);
       }
@@ -179,7 +179,7 @@
         border-radius: 999px;
       }
       .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #0c66e4;
+        background: #104ae5;
       }
       .reveal {
         opacity: 0;
@@ -212,7 +212,7 @@
         transform: translateX(-50%);
         width: 120px;
         height: 2px;
-        background: #0c66e4;
+        background: #104ae5;
         border-radius: 999px;
       }
       /* Smooth hover lift for cards */
@@ -370,7 +370,7 @@
         background: #8b92a6;
       }
       .flow-step-dot.active::before {
-        background: #0c66e4;
+        background: #104ae5;
         width: 1.15rem;
       }
 
@@ -384,13 +384,13 @@
          large surfaces -- the site stays white/navy/electric-blue, this is
          emphasis only. */
       .gradient-accent-text {
-        color: #0c66e4;
+        color: #104ae5;
       }
       .gradient-accent-bg {
-        background: #0c66e4;
+        background: #104ae5;
       }
       .gradient-accent-ring {
-        background: #0c66e4;
+        background: #104ae5;
         padding: 1.5px;
         border-radius: inherit;
       }
@@ -415,7 +415,7 @@
       .btn-secondary:hover { background: #f4f5f8; }
       .btn-ghost {
         display: inline-flex; align-items: center; gap: 0.375rem;
-        color: #0c66e4; font-weight: 700; font-size: 0.875rem;
+        color: #104ae5; font-weight: 700; font-size: 0.875rem;
         transition: gap 0.2s ease;
       }
       .btn-ghost:hover { gap: 0.625rem; }
@@ -465,7 +465,7 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
       .card-faq.is-open {
-        border-color: #0c66e4;
+        border-color: #104ae5;
         box-shadow: 0 8px 24px rgba(12, 102, 228, 0.1);
       }
 
@@ -751,7 +751,7 @@
         position: absolute;
         width: 9rem;
         height: 4.5rem;
-        border: 2.2rem solid #0c66e4;
+        border: 2.2rem solid #104ae5;
         border-bottom: none;
         border-radius: 9rem 9rem 0 0;
         pointer-events: none;
@@ -894,20 +894,6 @@
         transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      /* Resources dropdown. Opens on hover for pointers and on focus for
-         keyboards; the menu's own padding-top bridges the gap to the trigger
-         so the pointer never crosses dead space on the way down. */
-      .nav-group:hover .nav-group-menu,
-      .nav-group:focus-within .nav-group-menu {
-        display: block;
-      }
-      .nav-group:hover .nav-group-trigger i,
-      .nav-group:focus-within .nav-group-trigger i {
-        transform: rotate(180deg);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .nav-group-trigger i { transition: none; }
-      }
       .site-header.header-hidden {
         transform: translateY(calc(-100% - 1.5rem));
       }
@@ -973,6 +959,10 @@
       [data-step].is-done .step-dot { background: #2563eb; }
     </style>
 
+    <link rel="stylesheet" href="/access.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/finishing.css" />
+    <script src="/motion.js" defer></script>
   </head>
   <body class="bg-white text-[#5f6678] font-sans overflow-x-hidden custom-scrollbar" data-view="refund-policy">
 
@@ -985,29 +975,20 @@
           <img src="/logo-dark.png" width="1800" height="550" alt="Studio Photuna" class="h-9 w-auto" onerror="this.onerror=null; this.src='/logo.png'; this.src='https://placehold.co/180x50/111827/ffffff?text=Studio+Photuna'" />
         </a>
         
-        <!-- Anchors target homepage sections; goToSection routes home first
-             when the visitor is on another page. Download, Help & Support and
-             Changelog remain reachable from the footer. -->
-        <nav class="hidden lg:flex items-center gap-6 text-[15px] font-bold text-title" aria-label="Primary navigation">
-          <a href="/hardware" data-nav="hardware" onclick="navigateTo('hardware'); return false;" class="hover:text-brand transition-colors">Hardware</a>
-          <a href="/#pricing" onclick="goToSection('pricing'); return false;" class="hover:text-brand transition-colors">Pricing</a>
-          <a href="/demo" data-nav="demo" onclick="navigateTo('demo'); return false;" class="hover:text-brand transition-colors">Demo</a>
-          <!-- Resources groups the pages that already existed (Help Center,
-               Changelog, Download) rather than adding them to the top level. -->
-          <div class="nav-group relative">
-            <button type="button" class="nav-group-trigger inline-flex items-center gap-1.5 font-bold text-title hover:text-brand transition-colors" aria-haspopup="true" aria-expanded="false">
-              Resources <i class="fa-solid fa-chevron-down text-[10px] text-muted transition-transform"></i>
-            </button>
-            <div class="nav-group-menu absolute top-full left-0 pt-3 hidden">
-              <div class="w-60 border border-line rounded-2xl bg-white p-2 shadow-luxe flex flex-col gap-0.5">
-                <a href="/help-support" onclick="navigateTo('help-support'); return false;" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-title hover:bg-grey transition-colors"><i class="fa-solid fa-life-ring text-brand w-4"></i> Help Center</a>
-                <a href="/download" onclick="navigateTo('download'); return false;" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-title hover:bg-grey transition-colors"><i class="fa-solid fa-download text-brand w-4"></i> Download the App</a>
-                <a href="/changelog" onclick="navigateTo('changelog'); return false;" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-title hover:bg-grey transition-colors"><i class="fa-solid fa-code-branch text-brand w-4"></i> Changelog</a>
-              </div>
+        <nav class="studio-nav hidden lg:flex" aria-label="Primary navigation">
+          <a href="/#demo">Features</a>
+          <a href="/demo">Demo</a>
+          <a href="/hardware">Hardware</a>
+          <a href="/#pricing">Pricing</a>
+          <details class="studio-resources">
+            <summary>Resources</summary>
+            <div>
+              <a href="/download">Download</a>
+              <a href="/help-support">Help Center</a>
+              <a href="/changelog">Changelog</a>
             </div>
-          </div>
+          </details>
         </nav>
-
         <div class="header-actions flex items-center gap-4">
           <!-- User Dropdown (Signed In State) -->
           <div class="relative hidden" id="userDropdown">
@@ -1026,48 +1007,53 @@
           </div>
 
           <!-- Auth Actions (Signed Out State) -->
-          <button class="btn-animation inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-line bg-white hover:bg-grey px-3 sm:px-4 text-sm font-extrabold text-title cursor-pointer transition-colors" type="button" id="loginOpen">Log In</button>
-          <button class="btn-animation hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-5 text-sm font-extrabold transition-colors shadow-lg shadow-brand/25" type="button" onclick="startFreeTrial()">Start Free Trial <i class="fa-solid fa-arrow-right text-xs"></i></button>
-          <button class="hamburger lg:hidden w-11 h-11 border border-line rounded-full bg-white text-title flex items-center justify-center text-xl" type="button" aria-label="Menu" aria-expanded="false">≡</button>
+          <button class="btn-animation inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-line bg-white hover:bg-grey px-3 sm:px-4 text-sm font-extrabold text-title cursor-pointer transition-colors" type="button" id="loginOpen">Log in</button>
+          <button class="btn-animation hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-5 text-sm font-extrabold transition-colors shadow-lg shadow-brand/25" type="button" onclick="startFreeTrial()">Start free trial</button>
+          <button class="hamburger lg:hidden w-11 h-11 border border-line rounded-full bg-white text-title flex items-center justify-center text-xl" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span></button>
         </div>
         </div>
       </div>
     </header>
 
-    <!-- Insets match the header pill's px-3 / sm:px-6 container so the two
-         line up as one floating stack. Mobile gets the primary CTA inline at
-         the top rather than only in the header, so starting a trial is always
-         one tap from the menu. -->
-    <div id="mobile-menu" class="hidden lg:hidden fixed top-[78px] left-3 right-3 sm:left-6 sm:right-6 bg-white border border-line rounded-2xl p-4 flex flex-col gap-1 shadow-luxe z-30 max-h-[calc(100vh-6.5rem)] overflow-y-auto">
-      <button type="button" onclick="startFreeTrial(); toggleMobileMenu();" class="btn-animation w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white py-3.5 text-sm font-extrabold transition-colors mb-1">
-        Start 14-Day Free Trial <i class="fa-solid fa-arrow-right text-xs"></i>
-      </button>
-      <a href="/demo" onclick="navigateTo('demo'); toggleMobileMenu(); return false;" class="w-full text-center rounded-full border border-line hover:bg-grey py-3 text-sm font-extrabold text-title transition-colors mb-2">Explore Demo</a>
-
-      <a href="/hardware" onclick="navigateTo('hardware'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Hardware</a>
-      <a href="/#pricing" onclick="goToSection('pricing'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Pricing</a>
-
-      <div class="h-px my-2 bg-line"></div>
-      <p class="px-4 pb-1 text-[11px] font-black uppercase tracking-wider text-muted">Resources</p>
-      <a href="/help-support" onclick="navigateTo('help-support'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Help Center</a>
-      <a href="/download" onclick="navigateTo('download'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Download the App</a>
-      <a href="/changelog" onclick="navigateTo('changelog'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Changelog</a>
-
-      <div class="h-px my-2 bg-line"></div>
-      <a href="/account" data-nav="account" onclick="navigateTo('account'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">View Account</a>
-    </div>
+    <nav id="mobile-menu" class="hidden lg:hidden" aria-label="Mobile navigation">
+      <a href="/#demo">Features</a>
+      <a href="/demo">Demo</a>
+      <a href="/hardware">Hardware</a>
+      <a href="/#pricing">Pricing</a>
+      <div>
+        <a href="/download">Download</a>
+        <a href="/help-support">Help Center</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/account">My account</a>
+      </div>
+      <button type="button" onclick="startFreeTrial()">Start 14-day free trial</button>
+    </nav>
 
     <main class="min-h-screen pt-20">
-      <div class="px-6 py-12 max-w-4xl mx-auto space-y-8">
-        <div class="border-b border-line pb-4">
-          <h1 class="h1-display text-[#111827] text-4xl sm:text-5xl mt-2">Refund &amp; Cancellation Policy</h1>
-          <p class="text-xs text-muted mt-1">Last Updated: June 27, 2026</p>
-        </div>
-
-        <div class="bg-white border border-line rounded-3xl p-8 space-y-6 text-sm text-body leading-relaxed font-medium">
+      <div class="policies">
+        <header class="document-lead">
+          <div><h1>Refund &amp; Cancellation Policy</h1><p>Last Updated: June 27, 2026</p></div>
+          <img class="studio-photo" src="/studio-refund.webp" width="640" height="640" alt="">
+        </header>
+        <div class="reading-layout">
+          <nav aria-label="On this page">
+            <strong>On this page</strong>
+            <button type="button" aria-expanded="false" aria-controls="documentLinks">On this page</button>
+            <div id="documentLinks">
+            <a href="#section-1">General Policy</a>
+            <a href="#section-2">Software Subscriptions</a>
+            <a href="#section-3">Event Booking Deposits</a>
+            <a href="#section-4">Force Majeure</a>
+            <a href="#section-5">How to Request a Refund</a>
+            <a href="#section-6">Processing Timeline</a>
+            <a href="#section-7">Disputes</a>
+            <a href="#section-8">Contact</a>
+            </div>
+          </nav>
+          <article class="policy-text">
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-1" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">1</span>
               General Policy
             </h2>
@@ -1075,7 +1061,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-2" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">2</span>
               Software Subscriptions
             </h2>
@@ -1088,7 +1074,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-3" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">3</span>
               Event Booking Deposits
             </h2>
@@ -1102,7 +1088,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-4" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">4</span>
               Force Majeure
             </h2>
@@ -1110,7 +1096,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-5" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">5</span>
               How to Request a Refund
             </h2>
@@ -1123,7 +1109,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-6" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">6</span>
               Processing Timeline
             </h2>
@@ -1131,7 +1117,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-7" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">7</span>
               Disputes
             </h2>
@@ -1139,7 +1125,7 @@
           </div>
 
           <div class="space-y-4">
-            <h2 class="text-lg font-black text-title flex items-center gap-2">
+            <h2 id="section-8" class="text-lg font-black text-title flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">8</span>
               Contact
             </h2>
@@ -1148,71 +1134,49 @@
               <li><strong>Email:</strong> <a href="mailto:support@studiophotuna.com" class="text-purple font-bold hover:underline">support@studiophotuna.com</a></li>
             </ul>
           </div>
-
+          </article>
         </div>
       </div>
 
     </main>
 
-    <!-- Full-bleed panel with rounded top corners, flush to the bottom of the
-         page, with the copyright strip banded inside it rather than sitting
-         out on the white below. -->
-    <footer class="relative overflow-hidden bg-navy-950 rounded-t-[2.5rem]">
-      <div class="relative max-w-7xl mx-auto px-6 md:px-12 pt-14 md:pt-16 pb-14">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-            <div class="space-y-4">
-              <img src="/logo-light.png" width="1800" height="550" loading="lazy" alt="Studio Photuna" class="h-10 w-auto" onerror="this.onerror=null; this.src='/logo.png'; this.src='https://placehold.co/180x40/ffffff/111827?text=Studio+Photuna'" />
-              <p class="text-sm text-white/60 font-medium">Studio Photuna is photo booth business software that helps operators launch, run, and grow a Korean-style photobooth business — from event setup to guest delivery — on hardware they already own.</p>
-
-              <!-- Only Facebook, Instagram, and TikTok -->
-              <div class="socials flex gap-3">
-                <a href="https://www.facebook.com/studio.photuna/" target="_blank" class="social-dot" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/studio.photuna/" target="_blank" class="social-dot social-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@studio.photuna" target="_blank" class="social-dot" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-              </div>
-            </div>
-            <div>
-              <p class="font-bold text-white text-xs uppercase tracking-wider mb-4">Product</p>
-              <nav class="flex flex-col gap-2.5 text-sm text-white/70">
-                <a href="/demo" onclick="navigateTo('demo'); return false;" class="hover:text-brand transition-colors">Demo</a>
-                <a href="/#guest-experience" onclick="goToSection('guest-experience'); return false;" class="hover:text-brand transition-colors">Guest Experience</a>
-                <a href="/#operator" onclick="goToSection('operator'); return false;" class="hover:text-brand transition-colors">Operator Dashboard</a>
-                <a href="/hardware" onclick="navigateTo('hardware'); return false;" class="hover:text-brand transition-colors">Hardware</a>
-                <a href="/#pricing" onclick="goToSection('pricing'); return false;" class="hover:text-brand transition-colors">Pricing</a>
-              </nav>
-            </div>
-            <div>
-              <p class="font-bold text-white text-xs uppercase tracking-wider mb-4">Resources</p>
-              <nav class="flex flex-col gap-2.5 text-sm font-medium text-white/70">
-                <a href="/help-support" onclick="navigateTo('help-support'); return false;" class="hover:text-brand transition-colors">Help Center</a>
-                <a href="/download" onclick="navigateTo('download'); return false;" class="hover:text-brand transition-colors">Download the App</a>
-                <a href="/changelog" onclick="navigateTo('changelog'); return false;" class="hover:text-brand transition-colors">Changelog</a>
-                <a href="/account" onclick="navigateTo('account'); return false;" class="hover:text-brand transition-colors">My Account</a>
-              </nav>
-            </div>
-            <div>
-              <p class="font-bold text-white text-xs uppercase tracking-wider mb-4">Legal</p>
-              <nav class="flex flex-col gap-2.5 text-sm text-white/70">
-                <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); return false;" class="hover:text-brand transition-colors">Terms of Service</a>
-                <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); return false;" class="hover:text-brand transition-colors">Privacy Policy</a>
-                <a href="/refund-policy" onclick="navigateTo('refund-policy'); return false;" class="hover:text-brand transition-colors">Refund Policy</a>
-                <a href="/cookie-policy" onclick="navigateTo('cookie-policy'); return false;" class="hover:text-brand transition-colors">Cookie Policy</a>
-                <a href="/data-processing" onclick="navigateTo('data-processing'); return false;" class="hover:text-brand transition-colors">Data Processing</a>
-                <a href="/open-source-licenses" onclick="navigateTo('open-source-licenses'); return false;" class="hover:text-brand transition-colors">Open Source Licenses</a>
-                <a href="/privacy-request" onclick="navigateTo('privacy-request'); return false;" class="hover:text-brand transition-colors">Privacy Request</a>
-              </nav>
-            </div>
+    <footer class="studio-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/"><img src="/logo-dark.png" width="148" height="45" alt="Studio Photuna"></a>
+          <p>Photo booth software for events, kiosks and studios.</p>
+          <div><a href="https://www.facebook.com/studio.photuna/" target="_blank" rel="noopener" class="social-dot" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/studio.photuna/" target="_blank" rel="noopener" class="social-dot social-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@studio.photuna" target="_blank" rel="noopener" class="social-dot" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></div>
         </div>
+        <nav aria-label="Product">
+          <h2>Product</h2>
+          <a href="/#guest-experience">Guest experience</a>
+          <a href="/#operator">Operator dashboard</a>
+          <a href="/hardware">Hardware</a>
+          <a href="/demo">Demo</a>
+          <a href="/#pricing">Pricing</a>
+        </nav>
+        <nav aria-label="Resources">
+          <h2>Resources</h2>
+          <a href="/download">Download</a>
+          <a href="/help-support">Help Center</a>
+          <a href="/changelog">Changelog</a>
+          <a href="/account">My account</a>
+          <a href="/#faq">FAQs</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="/operator-agreement">Terms of service</a>
+          <a href="/privacy-framework">Privacy policy</a>
+          <a href="/refund-policy">Refund policy</a>
+          <a href="/cookie-policy">Cookie policy</a>
+          <a href="/data-processing">Data processing</a>
+          <a href="/open-source-licenses">Open source licenses</a>
+          <a href="/privacy-request">Privacy request</a>
+        </nav>
       </div>
-      <div class="relative bg-white/[0.05] border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50 font-bold tracking-tight">
-          <span>Copyright © 2026 Studio Photuna. All rights reserved.</span>
-          <div class="flex items-center gap-5">
-            <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); return false;" class="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); return false;" class="hover:text-white transition-colors">Terms of Service</a>
-          </div>
-        </div>
-      </div>
+      <div class="footer-base"><span>© 2026 Studio Photuna</span><a href="#top">Back to top ↑</a></div>
     </footer>
 
     <div class="modal-backdrop fixed inset-0 bg-[#111827]/50 backdrop-blur-md z-50 hidden place-items-center p-4" id="deleteAccountModal" aria-hidden="true">
@@ -1302,85 +1266,18 @@
       </div>
     </div>
 
-    <!-- Auth Modal — fullscreen gradient, matches in-app AuthGate design -->
-    <!-- Sign in / sign up. Mirrors the desktop app's AuthGate (src/components/AuthGate.js)
-         so an operator meets the same screen on the website and in the app. -->
-    <div class="fixed inset-0 z-50 hidden place-items-stretch overflow-auto px-4" id="authModal" aria-hidden="true"
-         style="background-attachment: fixed; background: linear-gradient(160deg, #3B82F6 0%, #2563EB 45%, #1E3A8A 100%); font-family: Inter, 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;">
-      <img src="/auth-bg.jpg" alt="" aria-hidden="true" class="pointer-events-none fixed inset-0 h-full w-full object-cover"
-           style="opacity:0.3; mix-blend-mode:luminosity" onerror="this.remove()" />
-
-      <!-- Logo and card share one centred column, so a tall form (sign-up on a
-           short window) scrolls instead of sliding over the logo. -->
-      <div class="relative z-10 flex min-h-full w-full flex-col items-center gap-6 py-8 [&>*:first-child]:mt-auto [&>*:last-child]:mb-auto">
-      <a href="/" onclick="closeAuthModal(); navigateTo('home'); return false;"
-         class="flex items-center" aria-label="Studio Photuna">
-        <img src="/logo.png" alt="Studio Photuna" class="h-20 sm:h-24 w-auto"
-             style="filter:brightness(0) invert(1)"
-             onerror="this.onerror=null;this.src='/logo-dark.png';this.style.filter='brightness(0) invert(1)'" />
-      </a>
-
-      <!-- Card -->
-      <div class="relative w-[92%] sm:w-[78%] md:w-[65%] lg:w-[60%] max-w-[560px] rounded-2xl bg-white px-7 py-8 shadow-[0_8px_28px_rgba(15,23,42,0.16)]"
-           role="dialog" aria-modal="true" aria-labelledby="authHeading">
-
-        <!-- Close -->
-        <button type="button" onclick="closeAuthModal()"
-                class="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full text-xl leading-none text-slate-400 transition hover:bg-slate-100 hover:text-slate-900"
-                aria-label="Close">&times;</button>
-
-        <!-- LANDING PANEL -->
-        <div id="authLandingPanel">
-          <h2 id="authHeading" class="text-[30px] font-bold leading-tight tracking-tight text-slate-900" style="font-family:'Fraunces', ui-serif, Georgia, serif">Let&rsquo;s get started</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-500">Sign in to your operator account, or create one to start a 14-day trial.</p>
-
-          <div class="mt-7 space-y-2.5">
-            <button type="button" onclick="startSignup()"
-                    class="flex h-12 w-full items-center justify-center rounded-lg bg-blue-600 text-[15px] font-semibold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0">
-              Create an account
-            </button>
-            <button type="button" onclick="setAuthMode('login')"
-                    class="flex h-12 w-full items-center justify-center rounded-lg border border-slate-300 bg-white text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50">
-              Sign in
-            </button>
+    <dialog id="authModal" aria-labelledby="authHeading">
+      <header class="access-bar">
+        <a href="/" aria-label="Studio Photuna home"><img src="/logo-dark.png" alt="Studio Photuna" width="122" height="38"></a>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close">×</button>
+      </header>
+      <div class="access-body">
+        <div id="authFormPanel">
+          <h2 id="authHeading">Welcome back.</h2>
+          <div class="access-switch">
+            <button class="auth-tab" type="button" data-auth-tab="login" onclick="setAuthMode('login')">Log in</button>
+            <button class="auth-tab" type="button" data-auth-tab="signup" onclick="startSignup()">Sign up</button>
           </div>
-
-          <div class="my-6 flex items-center gap-3">
-            <div class="h-px flex-1 bg-slate-200"></div>
-            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">or</span>
-            <div class="h-px flex-1 bg-slate-200"></div>
-          </div>
-
-          <!-- Google is the only working provider, as in the app. -->
-          <button type="button" onclick="signInWithGoogle()"
-                  class="flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50">
-            <svg viewBox="0 0 18 18" aria-hidden="true" class="h-5 w-5">
-              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.84 2.09-1.8 2.73v2.27h2.91c1.7-1.57 2.69-3.88 2.69-6.64z"/>
-              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.27c-.81.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33C2.44 15.98 5.48 18 9 18z"/>
-              <path fill="#FBBC05" d="M3.96 10.71c-.18-.54-.28-1.11-.28-1.71s.1-1.17.28-1.71V4.96H.96C.35 6.17 0 7.55 0 9s.35 2.83.96 4.04l3-2.33z"/>
-              <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/>
-            </svg>
-            Continue with Google
-          </button>
-
-          <p class="mt-6 text-center text-[11px] leading-5 text-slate-400">
-            By continuing you agree to our
-            <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Terms</a>
-            and
-            <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Privacy Policy</a>.
-          </p>
-        </div>
-
-        <!-- FORM PANEL (login / signup) -->
-        <div id="authFormPanel" class="hidden">
-          <button type="button" onclick="showAuthLanding()"
-                  class="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 transition hover:text-slate-900">
-            <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-            Back
-          </button>
-
-          <!-- Sign-up progress: the head start is real (they chose to sign up), and
-               only two concrete steps remain. Shown for sign-up only. -->
           <div id="signupProgress" class="mb-6 hidden" aria-live="polite">
             <div class="mb-2 flex items-baseline justify-between">
               <span class="text-[12px] font-semibold text-slate-900" id="signupProgressLabel">You&rsquo;re on your way</span>
@@ -1394,11 +1291,6 @@
               <li data-step="account" class="flex items-center justify-center gap-1.5"><span class="step-dot"></span>Create account</li>
               <li data-step="downloaded" class="flex items-center justify-end gap-1.5"><span class="step-dot"></span>Download app</li>
             </ol>
-          </div>
-
-          <div class="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
-            <button class="auth-tab rounded-lg px-4 py-2.5 text-sm font-semibold transition" type="button" data-auth-tab="login" onclick="setAuthMode('login')">Sign In</button>
-            <button class="auth-tab rounded-lg px-4 py-2.5 text-sm font-semibold transition" type="button" data-auth-tab="signup" onclick="startSignup()">Sign Up</button>
           </div>
 
           <form class="auth-form space-y-4" id="authForm" novalidate>
@@ -1439,17 +1331,44 @@
                     class="mt-2 flex h-12 w-full items-center justify-center rounded-lg bg-blue-600 text-[15px] font-semibold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none">Login</button>
             <p class="auth-message hidden rounded-2xl border px-4 py-3 text-sm" id="authMessage" role="status"></p>
           </form>
-        </div>
+          <div id="googleAccess">
+          <div class="my-6 flex items-center gap-3">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">or</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
 
+          <!-- Google is the only working provider, as in the app. -->
+          <button type="button" onclick="signInWithGoogle()"
+                  class="flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            <svg viewBox="0 0 18 18" aria-hidden="true" class="h-5 w-5">
+              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.84 2.09-1.8 2.73v2.27h2.91c1.7-1.57 2.69-3.88 2.69-6.64z"/>
+              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.27c-.81.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33C2.44 15.98 5.48 18 9 18z"/>
+              <path fill="#FBBC05" d="M3.96 10.71c-.18-.54-.28-1.11-.28-1.71s.1-1.17.28-1.71V4.96H.96C.35 6.17 0 7.55 0 9s.35 2.83.96 4.04l3-2.33z"/>
+              <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <p class="mt-6 text-center text-[11px] leading-5 text-slate-400">
+            By continuing you agree to our
+            <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Terms</a>
+            and
+            <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Privacy Policy</a>.
+          </p>
+
+          </div>
+        </div>
+        <img class="studio-photo" id="accessArt" width="640" height="640" alt="">
       </div>
-      </div>
-    </div>
+    </dialog>
 
     <!-- Manual GCash QR Payment Modal (bridge solution until PayMongo/Stripe go live) -->
     <div class="modal-backdrop fixed inset-0 bg-[#111827]/50 backdrop-blur-md z-50 hidden place-items-center p-4" id="gcashModal" aria-hidden="true">
       <div class="w-full max-w-2xl bg-white border border-line rounded-3xl shadow-luxe overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="gcashTitle">
         <!-- Header -->
         <div class="flex items-center justify-between px-8 py-5 border-b border-line">
+          <img class="studio-photo" src="/studio-terminal.webp" width="640" height="640" alt="" loading="lazy">
           <div>
             <h2 id="gcashTitle" class="text-xl font-black text-title">Pay via GCash</h2>
             <p class="text-xs text-muted mt-0.5">We'll verify and activate your plan manually — usually within a day.</p>
@@ -1479,7 +1398,9 @@
           <!-- Right: proof form -->
           <form class="flex flex-col gap-4 p-8" id="gcashProofForm">
             <p class="text-xs font-extrabold text-title uppercase tracking-wider">Payment Details</p>
+            <label for="gcashSenderName">GCash account name</label>
             <input id="gcashSenderName" type="text" placeholder="GCash account name" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required />
+            <label for="gcashReferenceNumber">Reference number</label>
             <input id="gcashReferenceNumber" type="text" placeholder="Reference number (13 characters)" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required minlength="6" />
             <div>
               <label for="gcashScreenshot" class="block text-xs font-bold text-title mb-2">Receipt screenshot <span class="text-red-500">*</span></label>

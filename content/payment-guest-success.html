@@ -1,13 +1,9 @@
-      <div class="max-w-md w-full mx-auto text-center space-y-5">
-        <div class="relative w-20 h-20 mx-auto">
-          <span class="absolute -top-1 left-2 w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
-          <span class="absolute top-3 -right-2 w-1.5 h-3 rounded-full bg-brand rotate-12"></span>
-          <span class="absolute -bottom-1 right-3 w-1.5 h-1.5 rounded-full bg-green-400"></span>
-          <div class="relative z-10 w-20 h-20 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-3xl">
-            <i class="fa-solid fa-circle-check"></i>
-          </div>
-        </div>
-        <h1 class="h1-display text-title text-3xl sm:text-4xl">Payment Successful!</h1>
+      <div class="checkout guest-result">
+        <img class="checkout-logo" src="/logo-dark.png" width="120" height="37" alt="Studio Photuna">
+        <img class="studio-photo" src="/studio-printed.webp" width="640" height="640" alt="">
+        <div class="result-copy">
+
+          <h1 class="h1-display text-title text-3xl sm:text-4xl">Payment Successful!</h1>
         <p class="text-body text-base">Your payment <span id="guestPaymentAmount"></span>has been received. Thank you!</p>
 
         <div id="guestPaymentReceiptDetails" class="hidden text-left divide-y divide-line border-t border-b border-line">
@@ -21,6 +17,7 @@
         </div>
 
         <p class="text-xs text-muted">You may now close this window.</p>
+        </div>
       </div>
       <script>
         // This is a bare page with no app.js/Supabase wiring by design (it's

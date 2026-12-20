@@ -1,22 +1,13 @@
-    <!-- Insets match the header pill's px-3 / sm:px-6 container so the two
-         line up as one floating stack. Mobile gets the primary CTA inline at
-         the top rather than only in the header, so starting a trial is always
-         one tap from the menu. -->
-    <div id="mobile-menu" class="hidden lg:hidden fixed top-[78px] left-3 right-3 sm:left-6 sm:right-6 bg-white border border-line rounded-2xl p-4 flex flex-col gap-1 shadow-luxe z-30 max-h-[calc(100vh-6.5rem)] overflow-y-auto">
-      <button type="button" onclick="startFreeTrial(); toggleMobileMenu();" class="btn-animation w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white py-3.5 text-sm font-extrabold transition-colors mb-1">
-        Start 14-Day Free Trial <i class="fa-solid fa-arrow-right text-xs"></i>
-      </button>
-      <a href="/demo" onclick="navigateTo('demo'); toggleMobileMenu(); return false;" class="w-full text-center rounded-full border border-line hover:bg-grey py-3 text-sm font-extrabold text-title transition-colors mb-2">Explore Demo</a>
-
-      <a href="/hardware" onclick="navigateTo('hardware'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Hardware</a>
-      <a href="/#pricing" onclick="goToSection('pricing'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Pricing</a>
-
-      <div class="h-px my-2 bg-line"></div>
-      <p class="px-4 pb-1 text-[11px] font-black uppercase tracking-wider text-muted">Resources</p>
-      <a href="/help-support" onclick="navigateTo('help-support'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Help Center</a>
-      <a href="/download" onclick="navigateTo('download'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Download the App</a>
-      <a href="/changelog" onclick="navigateTo('changelog'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Changelog</a>
-
-      <div class="h-px my-2 bg-line"></div>
-      <a href="/account" data-nav="account" onclick="navigateTo('account'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">View Account</a>
-    </div>
+    <nav id="mobile-menu" class="hidden lg:hidden" aria-label="Mobile navigation">
+      <a href="/#demo">Features</a>
+      <a href="/demo">Demo</a>
+      <a href="/hardware">Hardware</a>
+      <a href="/#pricing">Pricing</a>
+      <div>
+        <a href="/download">Download</a>
+        <a href="/help-support">Help Center</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/account">My account</a>
+      </div>
+      <button type="button" onclick="startFreeTrial()">Start 14-day free trial</button>
+    </nav>

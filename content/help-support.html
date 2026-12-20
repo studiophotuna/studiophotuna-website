@@ -1,96 +1,54 @@
-      <div class="px-6 py-12 max-w-7xl mx-auto space-y-8">
-        <div class="text-center space-y-3">
-          <h1 class="h1-display text-title text-4xl sm:text-6xl">Help & Support Center</h1>
-          <p class="text-lg text-body max-w-2xl mx-auto">Get technical support for your photobooth operations, hardware configurations, and billing setups.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <!-- Categories Sidebar -->
-          <div class="space-y-6 lg:col-span-1">
-            <div class="bg-grey border border-line rounded-2xl p-6 space-y-4">
-              <h2 class="text-title font-bold text-lg">Support Channels</h2>
-              <p class="text-xs text-body leading-relaxed">Reach us directly, or expect an automated reply from our notification address after you book or submit a ticket.</p>
-
-              <div class="space-y-3 pt-2">
-                <div class="flex items-center gap-3 p-3 bg-white border border-line rounded-xl">
-                  <div class="w-8 h-8 rounded-full bg-brand/10 flex items-center justify-center text-brand text-xs"><i class="fa-solid fa-headset"></i></div>
-                  <div class="text-xs">
-                    <span class="text-muted block uppercase font-bold text-[9px]">General Support</span>
-                    <a href="mailto:support@studiophotuna.com" class="text-title font-bold hover:text-brand">support@studiophotuna.com</a>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 p-3 bg-white border border-line rounded-xl">
-                  <div class="w-8 h-8 rounded-full bg-brand/10 flex items-center justify-center text-brand text-xs"><i class="fa-solid fa-bell"></i></div>
-                  <div class="text-xs min-w-0">
-                    <span class="text-muted block uppercase font-bold text-[9px]">Auto-Replies</span>
-                    <a href="mailto:notification@studiophotuna.com" class="text-title font-bold hover:text-brand break-all">notification@studiophotuna.com</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Troubleshooting Checklist -->
-            <div class="bg-white border border-line rounded-2xl p-6 space-y-4">
-              <h2 class="text-title font-bold text-base">Quick Self-Service</h2>
-              <ul class="space-y-3 text-xs text-body">
-                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-question text-brand mt-0.5"></i> <span><strong>Camera not detected?</strong> Check that your camera is switched to manual focus and its USB mode is set to PC Control.</span></li>
-                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-question text-brand mt-0.5"></i> <span><strong>Printer margins offset?</strong> Open Settings → Printing and click "Auto-Align Border".</span></li>
-                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-question text-brand mt-0.5"></i> <span><strong>QR link not loading for guests?</strong> Check the booth's Wi-Fi connection — QR delivery needs an active internet connection to upload.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Contact / Ticket Form -->
-          <div class="bg-white border border-line rounded-3xl p-8 lg:col-span-2 shadow-sm space-y-6">
-            <div>
-              <h2 class="text-2xl font-black text-title">Create a Support Ticket</h2>
-              <p class="text-xs text-muted mt-1">Tell us what's happening and we'll follow up by email.</p>
-            </div>
-
-            <form class="space-y-4" id="supportTicketForm" onsubmit="handleSupportSubmit(event)">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="field space-y-2">
-                  <label class="font-extrabold text-title text-xs uppercase" for="supportName">Your Name</label>
-                  <input id="supportName" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" required />
-                </div>
-                <div class="field space-y-2">
-                  <label class="font-extrabold text-title text-xs uppercase" for="supportEmail">Your Email Address</label>
-                  <input id="supportEmail" type="email" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" required />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="field space-y-2">
-                  <label class="font-extrabold text-title text-xs uppercase" for="supportCategory">Inquiry Type</label>
-                  <select id="supportCategory" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" required>
-                    <option value="hardware">Hardware Setup & Synchronization</option>
-                    <option value="licensing">Licensing & Payments</option>
-                    <option value="events">Event Booking Requests</option>
-                    <option value="other">General Technical Inquiries</option>
-                  </select>
-                </div>
-                <div class="field space-y-2">
-                  <label class="font-extrabold text-title text-xs uppercase" for="supportPriority">Priority Level</label>
-                  <select id="supportPriority" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" required>
-                    <option value="normal">Normal Support Response</option>
-                    <option value="high">Urgent (Upcoming Live Event)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field space-y-2">
-                <label class="font-extrabold text-title text-xs uppercase" for="supportMessage">Describe your Technical Issue</label>
-                <textarea id="supportMessage" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none h-32 resize-none" placeholder="Include as much detail as you can, such as your camera model and Windows version..." required></textarea>
-              </div>
-
-              <button class="btn-animation w-full bg-brand hover:bg-brand-600 text-white font-extrabold py-3.5 rounded-xl text-sm uppercase transition-colors shadow-sm" type="submit" id="supportSubmitBtn">
-                Submit Support Request
-              </button>
-
-              <div class="text-xs text-center text-muted font-medium pt-2">
+<div class="workspace-page">
+<header class="page-lead">
+  <div><h1>Help Center.</h1>
+    <p>Find a quick fix or send your setup details to our support team.</p>
+    <div class="actions"><a class="primary" href="#ticket">Create a ticket</a><a href="mailto:support@studiophotuna.com">support@studiophotuna.com</a></div>
+  </div>
+  <img class="guide-photo" src="/studio-booth-repair.webp" width="460" height="460" alt="">
+</header><section class="guide-row" id="fixes">
+  <h2>Quick fixes</h2>
+  <div class="guide-copy"><details><summary>Camera not detected?</summary><p> Check that your camera is switched to manual focus and its USB mode is set to PC Control.</p></details><details><summary>Printer margins offset?</summary><p> Open Settings → Printing and click "Auto-Align Border".</p></details><details><summary>QR link not loading for guests?</summary><p> Check the booth's Wi-Fi connection — QR delivery needs an active internet connection to upload.</p></details><a href="/hardware" class="jump">View hardware guide →</a></div>
+</section>
+<section class="guide-row" id="ticket">
+  <h2>Support ticket</h2>
+  <div class="guide-copy"><p>Include your device model and what you tried. We’ll follow up by email.</p><form class="space-y-4" id="supportTicketForm" onsubmit="handleSupportSubmit(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="field space-y-2">
+<label class="font-extrabold text-title text-xs uppercase" for="supportName">Name</label>
+<input class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" id="supportName" required=""/>
+</div>
+<div class="field space-y-2">
+<label class="font-extrabold text-title text-xs uppercase" for="supportEmail">Email address</label>
+<input class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" id="supportEmail" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="field space-y-2">
+<label class="font-extrabold text-title text-xs uppercase" for="supportCategory">Topic</label>
+<select class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" id="supportCategory" required="">
+<option value="hardware">Hardware Setup &amp; Synchronization</option>
+<option value="licensing">Licensing &amp; Payments</option>
+<option value="events">Event Booking Requests</option>
+<option value="other">General Technical Inquiries</option>
+</select>
+</div>
+<div class="field space-y-2">
+<label class="font-extrabold text-title text-xs uppercase" for="supportPriority">Priority</label>
+<select class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none" id="supportPriority" required="">
+<option value="normal">Normal Support Response</option>
+<option value="high">Urgent (Upcoming Live Event)</option>
+</select>
+</div>
+</div>
+<div class="field space-y-2">
+<label class="font-extrabold text-title text-xs uppercase" for="supportMessage">What happened?</label>
+<textarea class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-brand outline-none h-32 resize-none" id="supportMessage" placeholder="Include as much detail as you can, such as your camera model and Windows version..." required=""></textarea>
+</div>
+<button class="btn-animation w-full bg-brand hover:bg-brand-600 text-white font-extrabold py-3.5 rounded-xl text-sm uppercase transition-colors shadow-sm" id="supportSubmitBtn" type="submit">Send support request</button>
+<div class="text-xs text-center text-muted font-medium pt-2">
                 You'll get an automatic confirmation from <span class="text-brand">notification@studiophotuna.com</span> once your ticket is submitted.
               </div>
-            </form>
-          </div>
-        </div>
-      </div>
+</form></div>
+</section>
+</div>
+<script src="/pages.js" defer></script>

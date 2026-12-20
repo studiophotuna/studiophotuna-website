@@ -58,12 +58,12 @@
                 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
                 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d', 950: '#052e16',
               },
-              purple: '#0c66e4',
-              'purple-dark': '#0a52b8',
+              purple: '#104ae5',
+              'purple-dark': '#073bbd',
               brand: {
-                DEFAULT: '#0c66e4',
+                DEFAULT: '#104ae5',
                 50: '#eaf2fe', 100: '#d3e4fd', 200: '#a8c9fb', 300: '#7aadf7', 400: '#3d89ef',
-                500: '#0c66e4', 600: '#0a52b8', 700: '#083e8c', 800: '#062b61', 900: '#041b3d', 950: '#020f22',
+                500: '#104ae5', 600: '#073bbd', 700: '#083e8c', 800: '#062b61', 900: '#041b3d', 950: '#020f22',
               },
               navy: {
                 DEFAULT: '#0b1220',
@@ -93,10 +93,10 @@
         --grey: #f4f5f8;
         --line: #dedfe6;
         --warm: #f9f7f3;
-        --purple: #0c66e4;
-        --purple-dark: #0a52b8;
-        --brand: #0c66e4;
-        --brand-dark: #0a52b8;
+        --purple: #104ae5;
+        --purple-dark: #073bbd;
+        --brand: #104ae5;
+        --brand-dark: #073bbd;
         --white: #ffffff;
         --shadow: 0 30px 90px rgba(17, 24, 39, 0.12);
       }
@@ -180,7 +180,7 @@
         border-radius: 999px;
       }
       .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #0c66e4;
+        background: #104ae5;
       }
       .reveal {
         opacity: 0;
@@ -213,7 +213,7 @@
         transform: translateX(-50%);
         width: 120px;
         height: 2px;
-        background: #0c66e4;
+        background: #104ae5;
         border-radius: 999px;
       }
       /* Smooth hover lift for cards */
@@ -371,7 +371,7 @@
         background: #8b92a6;
       }
       .flow-step-dot.active::before {
-        background: #0c66e4;
+        background: #104ae5;
         width: 1.15rem;
       }
 
@@ -385,13 +385,13 @@
          large surfaces -- the site stays white/navy/electric-blue, this is
          emphasis only. */
       .gradient-accent-text {
-        color: #0c66e4;
+        color: #104ae5;
       }
       .gradient-accent-bg {
-        background: #0c66e4;
+        background: #104ae5;
       }
       .gradient-accent-ring {
-        background: #0c66e4;
+        background: #104ae5;
         padding: 1.5px;
         border-radius: inherit;
       }
@@ -416,7 +416,7 @@
       .btn-secondary:hover { background: #f4f5f8; }
       .btn-ghost {
         display: inline-flex; align-items: center; gap: 0.375rem;
-        color: #0c66e4; font-weight: 700; font-size: 0.875rem;
+        color: #104ae5; font-weight: 700; font-size: 0.875rem;
         transition: gap 0.2s ease;
       }
       .btn-ghost:hover { gap: 0.625rem; }
@@ -466,7 +466,7 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
       .card-faq.is-open {
-        border-color: #0c66e4;
+        border-color: #104ae5;
         box-shadow: 0 8px 24px rgba(12, 102, 228, 0.1);
       }
 
@@ -752,7 +752,7 @@
         position: absolute;
         width: 9rem;
         height: 4.5rem;
-        border: 2.2rem solid #0c66e4;
+        border: 2.2rem solid #104ae5;
         border-bottom: none;
         border-radius: 9rem 9rem 0 0;
         pointer-events: none;
@@ -895,20 +895,6 @@
         transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      /* Resources dropdown. Opens on hover for pointers and on focus for
-         keyboards; the menu's own padding-top bridges the gap to the trigger
-         so the pointer never crosses dead space on the way down. */
-      .nav-group:hover .nav-group-menu,
-      .nav-group:focus-within .nav-group-menu {
-        display: block;
-      }
-      .nav-group:hover .nav-group-trigger i,
-      .nav-group:focus-within .nav-group-trigger i {
-        transform: rotate(180deg);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .nav-group-trigger i { transition: none; }
-      }
       .site-header.header-hidden {
         transform: translateY(calc(-100% - 1.5rem));
       }
@@ -974,6 +960,10 @@
       [data-step].is-done .step-dot { background: #2563eb; }
     </style>
 
+    <link rel="stylesheet" href="/access.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/finishing.css" />
+    <script src="/motion.js" defer></script>
   </head>
   <body class="bg-white text-[#5f6678] font-sans overflow-x-hidden custom-scrollbar" data-view="home">
 
@@ -986,29 +976,20 @@
           <img src="/logo-dark.png" width="1800" height="550" alt="Studio Photuna" class="h-9 w-auto" onerror="this.onerror=null; this.src='/logo.png'; this.src='https://placehold.co/180x50/111827/ffffff?text=Studio+Photuna'" />
         </a>
         
-        <!-- Anchors target homepage sections; goToSection routes home first
-             when the visitor is on another page. Download, Help & Support and
-             Changelog remain reachable from the footer. -->
-        <nav class="hidden lg:flex items-center gap-6 text-[15px] font-bold text-title" aria-label="Primary navigation">
-          <a href="/hardware" data-nav="hardware" onclick="navigateTo('hardware'); return false;" class="hover:text-brand transition-colors">Hardware</a>
-          <a href="/#pricing" onclick="goToSection('pricing'); return false;" class="hover:text-brand transition-colors">Pricing</a>
-          <a href="/demo" data-nav="demo" onclick="navigateTo('demo'); return false;" class="hover:text-brand transition-colors">Demo</a>
-          <!-- Resources groups the pages that already existed (Help Center,
-               Changelog, Download) rather than adding them to the top level. -->
-          <div class="nav-group relative">
-            <button type="button" class="nav-group-trigger inline-flex items-center gap-1.5 font-bold text-title hover:text-brand transition-colors" aria-haspopup="true" aria-expanded="false">
-              Resources <i class="fa-solid fa-chevron-down text-[10px] text-muted transition-transform"></i>
-            </button>
-            <div class="nav-group-menu absolute top-full left-0 pt-3 hidden">
-              <div class="w-60 border border-line rounded-2xl bg-white p-2 shadow-luxe flex flex-col gap-0.5">
-                <a href="/help-support" onclick="navigateTo('help-support'); return false;" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-title hover:bg-grey transition-colors"><i class="fa-solid fa-life-ring text-brand w-4"></i> Help Center</a>
-                <a href="/download" onclick="navigateTo('download'); return false;" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-title hover:bg-grey transition-colors"><i class="fa-solid fa-download text-brand w-4"></i> Download the App</a>
-                <a href="/changelog" onclick="navigateTo('changelog'); return false;" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-title hover:bg-grey transition-colors"><i class="fa-solid fa-code-branch text-brand w-4"></i> Changelog</a>
-              </div>
+        <nav class="studio-nav hidden lg:flex" aria-label="Primary navigation">
+          <a href="/#demo">Features</a>
+          <a href="/demo">Demo</a>
+          <a href="/hardware">Hardware</a>
+          <a href="/#pricing">Pricing</a>
+          <details class="studio-resources">
+            <summary>Resources</summary>
+            <div>
+              <a href="/download">Download</a>
+              <a href="/help-support">Help Center</a>
+              <a href="/changelog">Changelog</a>
             </div>
-          </div>
+          </details>
         </nav>
-
         <div class="header-actions flex items-center gap-4">
           <!-- User Dropdown (Signed In State) -->
           <div class="relative hidden" id="userDropdown">
@@ -1027,36 +1008,27 @@
           </div>
 
           <!-- Auth Actions (Signed Out State) -->
-          <button class="btn-animation inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-line bg-white hover:bg-grey px-3 sm:px-4 text-sm font-extrabold text-title cursor-pointer transition-colors" type="button" id="loginOpen">Log In</button>
-          <button class="btn-animation hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-5 text-sm font-extrabold transition-colors shadow-lg shadow-brand/25" type="button" onclick="startFreeTrial()">Start Free Trial <i class="fa-solid fa-arrow-right text-xs"></i></button>
-          <button class="hamburger lg:hidden w-11 h-11 border border-line rounded-full bg-white text-title flex items-center justify-center text-xl" type="button" aria-label="Menu" aria-expanded="false">≡</button>
+          <button class="btn-animation inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full border border-line bg-white hover:bg-grey px-3 sm:px-4 text-sm font-extrabold text-title cursor-pointer transition-colors" type="button" id="loginOpen">Log in</button>
+          <button class="btn-animation hidden sm:inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-5 text-sm font-extrabold transition-colors shadow-lg shadow-brand/25" type="button" onclick="startFreeTrial()">Start free trial</button>
+          <button class="hamburger lg:hidden w-11 h-11 border border-line rounded-full bg-white text-title flex items-center justify-center text-xl" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span></button>
         </div>
         </div>
       </div>
     </header>
 
-    <!-- Insets match the header pill's px-3 / sm:px-6 container so the two
-         line up as one floating stack. Mobile gets the primary CTA inline at
-         the top rather than only in the header, so starting a trial is always
-         one tap from the menu. -->
-    <div id="mobile-menu" class="hidden lg:hidden fixed top-[78px] left-3 right-3 sm:left-6 sm:right-6 bg-white border border-line rounded-2xl p-4 flex flex-col gap-1 shadow-luxe z-30 max-h-[calc(100vh-6.5rem)] overflow-y-auto">
-      <button type="button" onclick="startFreeTrial(); toggleMobileMenu();" class="btn-animation w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white py-3.5 text-sm font-extrabold transition-colors mb-1">
-        Start 14-Day Free Trial <i class="fa-solid fa-arrow-right text-xs"></i>
-      </button>
-      <a href="/demo" onclick="navigateTo('demo'); toggleMobileMenu(); return false;" class="w-full text-center rounded-full border border-line hover:bg-grey py-3 text-sm font-extrabold text-title transition-colors mb-2">Explore Demo</a>
-
-      <a href="/hardware" onclick="navigateTo('hardware'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Hardware</a>
-      <a href="/#pricing" onclick="goToSection('pricing'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Pricing</a>
-
-      <div class="h-px my-2 bg-line"></div>
-      <p class="px-4 pb-1 text-[11px] font-black uppercase tracking-wider text-muted">Resources</p>
-      <a href="/help-support" onclick="navigateTo('help-support'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Help Center</a>
-      <a href="/download" onclick="navigateTo('download'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Download the App</a>
-      <a href="/changelog" onclick="navigateTo('changelog'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">Changelog</a>
-
-      <div class="h-px my-2 bg-line"></div>
-      <a href="/account" data-nav="account" onclick="navigateTo('account'); toggleMobileMenu(); return false;" class="block py-2.5 px-4 rounded-xl font-bold text-title hover:bg-grey">View Account</a>
-    </div>
+    <nav id="mobile-menu" class="hidden lg:hidden" aria-label="Mobile navigation">
+      <a href="/#demo">Features</a>
+      <a href="/demo">Demo</a>
+      <a href="/hardware">Hardware</a>
+      <a href="/#pricing">Pricing</a>
+      <div>
+        <a href="/download">Download</a>
+        <a href="/help-support">Help Center</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/account">My account</a>
+      </div>
+      <button type="button" onclick="startFreeTrial()">Start 14-day free trial</button>
+    </nav>
 
     <main class="min-h-screen pt-20">
         <!-- ==========================================================
@@ -1064,58 +1036,99 @@
              it for, what can I do with it. Primary CTA is the trial;
              secondary is the self-serve demo. No meeting booking.
              ========================================================== -->
-        <section id="hero" data-exit class="fs fs-first relative overflow-clip px-6 pt-16 pb-10 sm:pt-20 sm:pb-16 bg-grey">
-          <div class="hero-decor absolute inset-0 pointer-events-none overflow-clip" aria-hidden="true">
-            <span class="ph-glow" style="width:30rem;height:30rem;top:-8rem;left:-6rem;background:rgba(12,102,228,0.16);"></span>
-            <span class="ph-glow" style="width:26rem;height:26rem;bottom:-8rem;right:-4rem;background:rgba(122,173,247,0.22);animation-delay:-7s;"></span>
-            <span class="ph-ring" style="width:16rem;height:16rem;top:14%;left:12%;"></span>
-            <span class="ph-strip hidden lg:block" style="top:11%;left:4%;width:8rem;--r:-11deg;"><img src="strip-a.webp" width="360" height="640" alt="" /></span>
-            <span class="ph-strip hidden lg:block" style="top:14%;right:5%;width:8rem;--r:9deg;animation-delay:-8s;"><img src="strip-b.webp" width="360" height="640" alt="" /></span>
-          </div>
-
-          <div class="hero-content relative w-full min-w-0 max-w-6xl mx-auto space-y-8">
-            <div class="text-center max-w-3xl mx-auto space-y-5">
-              <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-muted">Photo booth business software</p>
-              <h1 class="h1-display text-[#111827] text-[2.6rem] sm:text-6xl md:text-7xl"><span class="block">Build Your Photo Booth.</span><span class="block">Run It Your Way.</span></h1>
-              <p class="text-base sm:text-lg leading-relaxed text-body font-medium max-w-2xl mx-auto">
-                All-in-one photo booth software. Design it, run it, and get paid &mdash; on the hardware you already own.
-              </p>
-
-              <div class="pt-1">
-                <div class="flex w-full flex-col gap-2 rounded-3xl sm:w-auto sm:inline-flex sm:flex-row sm:items-center sm:rounded-full bg-white border border-line p-1.5 shadow-[0_10px_30px_rgba(17,24,39,0.07)]">
-                  <button onclick="startFreeTrial('hero')" class="btn-animation inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand hover:bg-brand-600 text-white px-4 sm:w-auto sm:px-6 py-3 text-sm font-extrabold transition-colors">
-                    Start 14-Day Free Trial <i class="fa-solid fa-arrow-right text-xs"></i>
-                  </button>
-                  <a href="/demo" onclick="trackDemoLaunch('page','hero'); navigateTo('demo'); return false;" class="w-full text-center whitespace-nowrap px-3 sm:w-auto sm:px-5 py-3 text-sm font-extrabold text-title hover:text-brand transition-colors">Explore Demo</a>
-                </div>
+        <section id="hero" aria-labelledby="home-title">
+          <div class="studio-intro">
+            <div>
+              <h1 id="home-title">Run your photo booth from one app.</h1>
+              <p>Use Studio Photuna to set up your booth, take payments and turn guest photos into custom prints.</p>
+              <div class="studio-actions">
+                <button onclick="startFreeTrial('hero')">Start 14-day free trial</button>
+                <a href="/demo" onclick="trackDemoLaunch('page','hero'); navigateTo('demo'); return false;">Explore demo</a>
               </div>
-              <p class="text-xs font-bold text-muted">No credit card required &middot; Cancel anytime</p>
+              <small>No credit card required · Cancel anytime</small>
+            </div>
+              <div class="sample-pair">
+                <figure aria-label="2 by 6 inch photo strip">
+                  <img src="/studio-login.webp" alt="Friends laughing in the booth">
+                  <img src="/use-event.webp" alt="Guests posing in party glasses">
+                  <img src="/studio-party.webp" alt="Friends posing together">
+                </figure>
+                <figure aria-label="4 by 6 inch print">
+                  <img src="/wedding-four.webp" width="1536" height="1024" fetchpriority="high" alt="Newlyweds posing in four photo booth frames, smiling, wearing sunglasses, sharing a kiss and laughing">
+                </figure>
+              </div>
+          </div>
+        </section>
+        <section id="solutions" class="studio-band">
+          <div class="edition">
+            <h2>Where will you run your booth?</h2>
+            <div class="stories">
+              <article>
+                <img src="/use-event.webp" width="800" height="600" loading="lazy" alt="Friends posing with party glasses at a wedding">
+                <h3>Events</h3>
+                <p>Match the print to the couple’s invitations or add a client’s logo to every strip.</p>
+              </article>
+              <article>
+                <img src="/use-vendo.webp" width="800" height="600" loading="lazy" alt="Self-service booth with a wooden enclosure and curtain">
+                <h3>Self-service kiosks</h3>
+                <p>Guests pay, pose and collect their prints. The booth resets for the next group.</p>
+              </article>
+              <article>
+                <img src="/use-start.webp" width="800" height="600" loading="lazy" alt="Photographer adjusting the camera in a studio">
+                <h3>Studios</h3>
+                <p>Start with a camera and a Windows PC. Test your lighting and layout before your first booking.</p>
+              </article>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================================
-             SECTION 2 -- SEE IT IN ACTION.  Answers: can I see it myself?
-             Deliberately high on the page. Two routes into the product,
-             neither of which requires talking to a person.
-             ========================================================== -->
-        <section id="demo" data-exit class="fs fs-lift bg-white px-6 py-10 sm:py-20">
-          <div class="fs-body max-w-6xl mx-auto space-y-6 sm:space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-title">See It in Action</h2>
-              <p class="text-base text-body">Watch the dashboard, then step through what your guests see.</p>
+        <section id="demo" class="studio-band">
+          <div id="guest-experience" class="edition spread">
+            <div>
+              <span class="feature-label">Guest experience</span>
+              <h2>From first pose to final print</h2>
+              <div class="feature-list" role="group" aria-label="Guest features">
+                <button data-step="0" aria-pressed="false">Start session</button>
+                <button data-step="1" aria-pressed="false">Choose a layout</button>
+                <button data-step="2" aria-pressed="false">Retake a shot</button>
+                <button data-step="3" aria-pressed="true">Build a strip</button>
+                <button data-step="4" aria-pressed="false">Add a frame</button>
+                <button data-step="5" aria-pressed="false">Print and share</button>
+              </div>
+              <p id="feature-description" aria-live="polite">Guests pick their favorite shots and see how they fit on the strip before printing.</p>
+              <a class="ink-link" href="/demo#guest" onclick="trackDemoLaunch('guest','home_card')">Try the full guest demo</a>
             </div>
+            <figure class="walk">
+              <a class="monitor" href="/interact_image_4.webp" target="_blank" rel="noopener" aria-label="Open full-size guest screen in a new tab">
+                <img id="guestScreen" src="/interact_image_4.webp" width="3200" height="2000" alt="Guest photo selection and strip preview" loading="lazy">
+              </a>
+              <figcaption>
+                <span id="screenLabel" aria-live="polite">04 / 06 &nbsp; Select photos</span>
+                <button aria-label="Previous guest screen" data-move="-1">←</button>
+                <button aria-label="Next guest screen" data-move="1">→</button>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              <article class="feature-card group flex flex-col justify-between gap-5 rounded-3xl border border-line bg-white p-5 sm:p-7 hover-lift" style="transition-delay: 0ms;">
-                <div class="space-y-4">
-                  <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-full bg-brand/10 text-brand flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span>
-                    <h3 class="text-xl font-bold text-title">Admin Dashboard</h3>
-                  </div>
-                  <p class="text-sm text-body">Events, templates, devices and settings, end to end.</p>
-                  <div class="aspect-video rounded-2xl overflow-hidden border border-line bg-grey">
-                    <iframe
+        <section id="operator" class="studio-band">
+          <div class="edition spread">
+            <div>
+              <span class="feature-label">Operator dashboard</span>
+              <h2>Check your setup before guests arrive</h2>
+              <p>See whether your camera and printer are ready, check storage and fine-tune capture settings in one place.</p>
+              <a class="ink-link" href="/demo#admin" onclick="trackDemoLaunch('admin','home_card')">Explore the dashboard</a>
+            </div>
+            <div>
+              <div class="monitor"><img id="setup-view" src="/app_image_2.webp" width="1916" height="1080" alt="Booth configuration showing device readiness and camera controls" loading="lazy"></div>
+              <div class="focus-controls" role="group" aria-label="Magnify dashboard details">
+                <button aria-pressed="true" data-focus="devices">Device status</button>
+                <button aria-pressed="false" data-focus="camera">Camera settings</button>
+                <button aria-pressed="false" data-focus="all">Overview</button>
+              </div>
+              <details>
+                <summary>Watch the dashboard walkthrough</summary>
+                <iframe
                       class="w-full h-full block"
                       src="https://www.youtube-nocookie.com/embed/sS6qRakw-R4?rel=0"
                       title="Studio Photuna dashboard walkthrough"
@@ -1123,237 +1136,76 @@
                       referrerpolicy="strict-origin-when-cross-origin"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowfullscreen></iframe>
-                  </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section id="hardware" class="studio-band">
+          <div class="edition">
+            <div class="equipment-title">
+              <h2>What you’ll need</h2>
+              <a class="ink-link" href="/hardware">Check compatibility</a>
+            </div>
+            <div class="kit">
+              <article>
+                <img src="/hw-camera.webp" alt="Black DSLR with lens" width="800" height="600" loading="lazy">
+                <h3>Camera</h3>
+                <p>Canon EOS is tested. Nikon and Sony support is in beta. A webcam works too.</p>
+              </article>
+              <article>
+                <img src="/hw-computer.webp" alt="Open laptop" width="800" height="600" loading="lazy">
+                <h3>Windows PC</h3>
+                <p>Use a laptop or desktop running Windows 10 or 11.</p>
+              </article>
+              <article>
+                <img src="/hw-printer.webp" alt="Photo printer producing a print" width="800" height="600" loading="lazy">
+                <h3>Photo printer</h3>
+                <p>For physical strips, connect a dye-sublimation printer.</p>
+              </article>
+              <article>
+                <img src="/hw-payment.webp" alt="Phone on a wooden stand" width="800" height="600" loading="lazy">
+                <h3>Payments</h3>
+                <p>Choose a payment gateway and check which hardware it requires.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" class="studio-band" aria-labelledby="pricing-title">
+          <div class="edition">
+            <div class="plan-heading">
+              <div>
+                <h2 id="pricing-title">Choose your plan</h2>
+                <p>Start free for 14 days. Switch to Pro when you’re ready.</p>
+              </div>
+              <div class="billing-toggle" role="group" aria-label="Pro billing cycle">
+                <button type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
+                <button type="button" data-billing="yearly" aria-pressed="true">Yearly <span>Save 47%</span></button>
+              </div>
+            </div>
+            <div class="plans">
+              <div class="plan">
+                <h3>Free trial</h3>
+                <div class="plan-price">₱0 <small>for 14 days</small></div>
+                <p class="plan-note">Try your own setup at real events. No credit card required.</p>
+                <button class="plan-action" onclick="openTrialInfoModal()">Start free trial</button>
+                <ul>
+                  <li>3 events and 5 templates</li>
+                  <li>Full access to the operator workspace</li>
+                  <li>Connect your DSLR and printer</li>
+                  <li>Watermarked prints and downloads</li>
+                </ul>
+              </div>
+              <div class="plan plan-pro">
+                <h3>Studio Photuna Pro</h3>
+                <div class="plan-price" aria-live="polite" aria-atomic="true">
+                  <span id="proPlanPrice">₱950<small>/mo</small></span>
+                  <s id="proPlanAnchor">₱1,800</s>
                 </div>
-                <a href="/demo#admin" onclick="trackDemoLaunch('admin','home_card'); navigateTo('demo'); return false;" class="btn-animation w-full text-center rounded-full bg-title hover:bg-navy-800 text-white py-3.5 text-sm font-extrabold transition-colors">Explore Dashboard</a>
-              </article>
-
-              <article class="feature-card group flex flex-col justify-between gap-5 rounded-3xl border border-line bg-white p-5 sm:p-7 hover-lift" style="transition-delay: 100ms;">
-                <div class="space-y-4">
-                  <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-full bg-brand/10 text-brand flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-                    <h3 class="text-xl font-bold text-title">Guest Flow</h3>
-                  </div>
-                  <p class="text-sm text-body">Welcome, payment, capture, QR delivery and printing.</p>
-                  <div class="rounded-2xl overflow-hidden border border-line bg-grey">
-                    <img src="interact_image_1.webp" width="3200" height="2000" loading="lazy" alt="Branded Tap to Start welcome screen that guests see at the booth" class="w-full h-auto block" />
-                  </div>
-                </div>
-                <a href="/demo#guest" onclick="trackDemoLaunch('guest','home_card'); navigateTo('demo'); return false;" class="btn-animation w-full text-center rounded-full bg-brand hover:bg-brand-600 text-white py-3.5 text-sm font-extrabold transition-colors">Try Guest Flow</a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================================
-             SECTION 3 -- WHAT CAN YOU BUILD.  Answers: is it for my
-             business? Three operating models, no feature lists.
-             ========================================================== -->
-        <section id="solutions" data-exit class="fs fs-lift bg-grey px-6 py-10 sm:py-20">
-          <div class="fs-body max-w-6xl mx-auto space-y-6 sm:space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-title">One Platform. Any Booth.</h2>
-              <p class="text-base text-body">Configure the guest flow to match how you actually operate.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
-              <article class="feature-card rounded-2xl border border-line bg-white p-4 sm:p-6 space-y-3" style="transition-delay: 0ms;">
-                <img src="use-event.webp" width="800" height="600" loading="lazy" alt="Guests raising glasses at a wedding reception" class="w-full h-auto rounded-xl border border-line mb-1 block" />
-                <h3 class="text-sm font-bold text-title">Event Photo Booth</h3>
-                <p class="text-sm text-body">Weddings, parties and corporate events, run by you or your staff.</p>
-              </article>
-              <article class="feature-card rounded-2xl border border-line bg-white p-4 sm:p-6 space-y-3" style="transition-delay: 100ms;">
-                <img src="use-vendo.webp" width="800" height="600" loading="lazy" alt="Unattended self-service kiosk with a touch screen and card reader" class="w-full h-auto rounded-xl border border-line mb-1 block" />
-                <h3 class="text-sm font-bold text-title">Photo Booth Vendo</h3>
-                <p class="text-sm text-body">Guests pay and run the session themselves. No staff needed.</p>
-              </article>
-              <article class="feature-card rounded-2xl border border-line bg-white p-4 sm:p-6 space-y-3" style="transition-delay: 200ms;">
-                <img src="use-start.webp" width="800" height="600" loading="lazy" alt="DSLR camera mounted on a tripod beside a studio softbox" class="w-full h-auto rounded-xl border border-line mb-1 block" />
-                <h3 class="text-sm font-bold text-title">Start a Photo Booth Business</h3>
-                <p class="text-sm text-body">Sort the software before you spend anything on hardware.</p>
-              </article>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ==========================================================
-             SECTION 4 -- GUEST EXPERIENCE.  Answers: what does my
-             customer experience? The concept, not the documentation --
-             the full screen-by-screen walkthrough lives on /demo.
-             ========================================================== -->
-        <section id="guest-experience" data-exit class="fs fs-lift bg-white px-6 py-10 sm:py-20">
-          <div class="fs-body max-w-6xl mx-auto space-y-6 sm:space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-title">One Session, Start to Finish</h2>
-              <p class="text-base text-body">One timed session that resets itself for the next guest.</p>
-            </div>
-
-            <!-- Which steps appear depends on how the event is configured, so
-                 this is a sequence, not a fixed ten-screen requirement. -->
-            <ol class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3">
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 0ms;"><span class="block text-[10px] font-black text-brand">01</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Welcome</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 40ms;"><span class="block text-[10px] font-black text-brand">02</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Layout</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 80ms;"><span class="block text-[10px] font-black text-brand">03</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Payment</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 120ms;"><span class="block text-[10px] font-black text-brand">04</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Capture</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 160ms;"><span class="block text-[10px] font-black text-brand">05</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Retake</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 200ms;"><span class="block text-[10px] font-black text-brand">06</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Selection</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 240ms;"><span class="block text-[10px] font-black text-brand">07</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Frames &amp; Effects</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 280ms;"><span class="block text-[10px] font-black text-brand">08</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">QR Gallery</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 320ms;"><span class="block text-[10px] font-black text-brand">09</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Printing</span></li>
-              <li class="feature-card rounded-xl border border-line bg-grey px-3 py-3 text-center" style="transition-delay: 360ms;"><span class="block text-[10px] font-black text-brand">10</span><span class="block text-xs sm:text-sm font-bold text-title mt-0.5">Thank You</span></li>
-            </ol>
-
-
-          </div>
-        </section>
-
-        <!-- ==========================================================
-             SECTION 5 -- OPERATOR EXPERIENCE.  Answers: what can I
-             control? Grouped into four jobs rather than listed as
-             features. Groupings follow the app's own navigation.
-             ========================================================== -->
-        <section id="operator" data-exit class="fs fs-lift bg-navy-950 px-6 py-10 sm:py-14">
-          <div class="fs-body max-w-6xl mx-auto space-y-6 sm:space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-white">Run the Whole Booth</h2>
-              <p class="text-base text-white/60">Build the experience, run the session, manage the business.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-5 lg:gap-10 items-center">
-              <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
-                <article class="feature-card rounded-2xl bg-navy-800 p-4 sm:p-5 space-y-2" style="transition-delay: 0ms;">
-                  <p class="text-[10px] font-black uppercase tracking-wider text-brand-300">Create</p>
-                  <ul class="space-y-1 text-sm font-semibold text-white/85">
-                    <li>Templates</li><li>Layouts</li><li>Branding</li>
-                  </ul>
-                </article>
-                <article class="feature-card rounded-2xl bg-navy-800 p-4 sm:p-5 space-y-2" style="transition-delay: 80ms;">
-                  <p class="text-[10px] font-black uppercase tracking-wider text-brand-300">Configure</p>
-                  <ul class="space-y-1 text-sm font-semibold text-white/85">
-                    <li>Events</li><li>Guest flow</li><li>Payments</li>
-                  </ul>
-                </article>
-                <article class="feature-card rounded-2xl bg-navy-800 p-4 sm:p-5 space-y-2" style="transition-delay: 160ms;">
-                  <p class="text-[10px] font-black uppercase tracking-wider text-brand-300">Operate</p>
-                  <ul class="space-y-1 text-sm font-semibold text-white/85">
-                    <li>Camera</li><li>Capture</li><li>Printing</li>
-                  </ul>
-                </article>
-                <article class="feature-card rounded-2xl bg-navy-800 p-4 sm:p-5 space-y-2" style="transition-delay: 240ms;">
-                  <p class="text-[10px] font-black uppercase tracking-wider text-brand-300">Manage</p>
-                  <ul class="space-y-1 text-sm font-semibold text-white/85">
-                    <li>Devices</li><li>Reports</li><li>Gallery</li>
-                  </ul>
-                </article>
-              </div>
-
-              <figure class="rounded-2xl overflow-hidden border border-white/10 shadow-luxe">
-                <img src="app_image_2.webp" width="1920" height="1080" loading="lazy" alt="Studio Photuna booth configuration screen: camera, printer, storage and update status with camera settings" class="w-full h-auto block" />
-              </figure>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ==========================================================
-        <!-- ==========================================================
-        <!-- ==========================================================
-             SECTION 8 -- HARDWARE.  Answers: will it work with my setup?
-             High-level only; the specifics live on /hardware.
-             ========================================================== -->
-        <section id="hardware" data-exit class="fs fs-lift bg-white px-6 py-10 sm:py-20">
-          <div class="fs-body max-w-6xl mx-auto space-y-6 sm:space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-title">Use Your Own Equipment</h2>
-              <p class="text-base text-body">A standard Windows PC, your camera, your printer. <a href="/hardware" onclick="navigateTo('hardware'); return false;" class="font-bold text-brand hover:underline">Full requirements</a>.</p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div class="feature-card rounded-2xl border border-line bg-grey p-3.5 sm:p-5 space-y-1.5 sm:space-y-2" style="transition-delay: 0ms;">
-                <img src="hw-camera.webp" width="800" height="600" loading="lazy" alt="Canon EOS DSLR camera, the family tested on real hardware" class="w-full h-auto rounded-xl border border-line mb-2.5 block" />
-                <h3 class="text-sm font-bold text-title">Camera</h3>
-                <p class="text-xs text-body">Canon EOS is tested on real hardware. Nikon and Sony are in beta, and any webcam works as a fallback.</p>
-              </div>
-              <div class="feature-card rounded-2xl border border-line bg-grey p-3.5 sm:p-5 space-y-1.5 sm:space-y-2" style="transition-delay: 80ms;">
-                <img src="hw-computer.webp" width="800" height="600" loading="lazy" alt="Windows laptop on a desk, showing the Windows lock screen" class="w-full h-auto rounded-xl border border-line mb-2.5 block" />
-                <h3 class="text-base sm:text-lg font-bold text-title">Computer</h3>
-                <p class="text-xs text-body">Windows 10 or 11. A laptop and tripod is enough to start.</p>
-              </div>
-              <div class="feature-card rounded-2xl border border-line bg-grey p-3.5 sm:p-5 space-y-1.5 sm:space-y-2" style="transition-delay: 160ms;">
-                <img src="hw-printer.webp" width="800" height="600" loading="lazy" alt="Dye-sublimation photo printer with a finished print emerging" class="w-full h-auto rounded-xl border border-line mb-2.5 block" />
-                <h3 class="text-base sm:text-lg font-bold text-title">Printer</h3>
-                <p class="text-xs text-body">Works with standard dye-sublimation photo printers for physical output.</p>
-              </div>
-              <div class="feature-card rounded-2xl border border-line bg-grey p-3.5 sm:p-5 space-y-1.5 sm:space-y-2" style="transition-delay: 240ms;">
-                <img src="hw-payment.webp" width="800" height="600" loading="lazy" alt="Card terminal on a counter with a phone being tapped to pay" class="w-full h-auto rounded-xl border border-line mb-2.5 block" />
-                <h3 class="text-base sm:text-lg font-bold text-title">Payment setup</h3>
-                <p class="text-xs text-body">Depends on your chosen payment gateway and the hardware you pair with it.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==========================================================
-        <!-- ==========================================================
-             SECTION 10 -- PRICING.  Answers: how much does it cost?
-             Toggle and both plan cards are the existing, working markup
-             driven by billingPlans in app.js, so the numbers stay in step
-             with what the app actually grants.
-             ========================================================== -->
-        <section id="pricing" data-exit class="fs fs-lift bg-white px-6 py-10 sm:py-14">
-          <div class="fs-body max-w-7xl mx-auto space-y-6 sm:space-y-8">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-title">Simple Plans</h2>
-              <p class="text-base text-body">Free for 14 days. One plan, no add-on modules.</p>
-            </div>
-
-            <div class="flex justify-center">
-              <div class="billing-toggle inline-flex items-center gap-1 bg-grey border border-line p-1.5 rounded-full" role="group" aria-label="Billing cycle">
-                <button type="button" data-billing="monthly" class="px-6 py-2.5 rounded-full text-sm font-extrabold text-body transition-all duration-200">Monthly</button>
-                <button type="button" data-billing="yearly" class="active px-6 py-2.5 rounded-full text-sm font-extrabold transition-all duration-200 bg-white text-title shadow-sm">
-                  Yearly <span class="ml-1 text-[11px] font-black text-brand">Save 47%</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="reveal grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-6 max-w-5xl mx-auto items-stretch">
-              <!-- Trial: a way in, not a competing plan -- hence the narrower column. -->
-              <div class="md:col-span-2 bg-white border border-line rounded-3xl p-5 sm:p-7 flex flex-col justify-between hover-lift">
-                <div class="space-y-2.5 sm:space-y-4">
-                  <span class="badge bg-grey text-body">Start here</span>
-                  <h3 class="text-xl font-bold text-title">14-day free trial</h3>
-                  <div class="flex items-baseline gap-1.5">
-                    <span class="text-4xl font-black text-title">₱0</span>
-                    <span class="text-sm font-semibold text-muted">no card required</span>
-                  </div>
-                  <p class="text-sm text-body">Run real events on your own hardware before you pay anything.</p>
-                  <ul class="space-y-1.5 sm:space-y-2.5 pt-1 sm:pt-2 text-sm text-body">
-                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand mt-0.5"></i><span>3 events and 5 templates</span></li>
-                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand mt-0.5"></i><span>Full operator workspace, nothing locked</span></li>
-                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand mt-0.5"></i><span>Your DSLR and printer, connected</span></li>
-                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-info text-muted mt-0.5"></i><span class="text-muted">Prints and downloads carry a watermark</span></li>
-                  </ul>
-                </div>
-                <button onclick="openTrialInfoModal()" class="btn-animation mt-5 sm:mt-7 w-full border border-line hover:bg-grey py-3 sm:py-3.5 rounded-full font-extrabold text-sm text-title transition-colors">
-                  Start free trial
-                </button>
-              </div>
-
-              <!-- Pro: the plan the section is selling, given the wider column. -->
-              <div class="md:col-span-3 bg-navy-950 rounded-3xl p-5 sm:p-8 flex flex-col text-white shadow-luxe relative hover-lift overflow-hidden">
-                <span class="absolute -top-px right-7 gradient-accent-bg text-white text-[11px] font-black uppercase tracking-widest px-4 py-1.5 rounded-b-xl" id="proPlanBadge">Best Value</span>
-
-                <div class="space-y-2.5 sm:space-y-4">
-                  <h3 class="text-xl font-bold text-white">Studio Photuna Pro</h3>
-
-                  <div class="flex items-baseline gap-3 flex-wrap">
-                    <span class="text-4xl sm:text-5xl font-black text-white" id="proPlanPrice">₱950<small class="text-base font-semibold text-white/60">/mo</small></span>
-                    <span class="text-xl font-bold text-white/35 line-through" id="proPlanAnchor">₱1,800</span>
-                  </div>
-                  <p class="text-sm text-white/70" id="proPlanNote">₱11,400 billed yearly — ₱10,200 less than paying month to month.</p>
-
-                  <ul class="space-y-1.5 sm:space-y-2.5 pt-2 sm:pt-3 text-sm font-medium text-white/90" id="proPlanDetails">
+                <p class="plan-note" id="proPlanNote">₱11,400 billed yearly — ₱10,200 less than paying month to month.</p>
+                <button class="plan-action" id="proPlanCta" onclick="handleSubscribePlan('proPlanCta')">Choose Yearly</button>
+                <ul class="space-y-1.5 sm:space-y-2.5 pt-2 sm:pt-3 text-sm font-medium text-white/90" id="proPlanDetails">
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>50 events per billing cycle</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>100 custom templates</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>Use on up to 5 booth devices</span></li>
@@ -1361,128 +1213,85 @@
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>Galleries kept for 12 months</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>Priority support</span></li>
                   </ul>
+                <div id="gatewayChoiceWrap" class="hidden">
+                  <p>Pay with</p>
+                  <div id="gatewayChoiceOptions"></div>
                 </div>
-
-                <div class="mt-auto pt-5 sm:pt-7">
-                  <button onclick="handleSubscribePlan('proPlanCta')" id="proPlanCta" class="btn-animation w-full bg-white hover:bg-grey text-title py-3 sm:py-3.5 rounded-full font-extrabold text-sm transition-colors shadow-sm">
-                    Choose Yearly
-                  </button>
-                  <div class="flex items-center justify-center gap-x-4 gap-y-1 flex-wrap mt-3 text-[11px] font-bold text-white/50">
-                    <span><i class="fa-solid fa-rotate-left mr-1"></i>Cancel any time</span>
-                    <span><i class="fa-solid fa-lock mr-1"></i>Secure checkout</span>
+                <div class="plan-extras">
+                  <span>Secure checkout · Cancel any time</span>
+                  <button aria-expanded="false" aria-controls="discountCodeWrap" onclick="this.setAttribute('aria-expanded', !document.getElementById('discountCodeWrap').classList.toggle('hidden'))">Have a discount code?</button>
+                </div>
+                <div id="discountCodeWrap" class="hidden">
+                  <div class="flex gap-2">
+                    <input type="text" id="discountCodeField" aria-label="Discount code" placeholder="Discount code" autocapitalize="characters" oninput="clearAppliedDiscount()">
+                    <button type="button" onclick="applyDiscountCode()" id="discountApplyBtn">Apply</button>
                   </div>
-                  <!-- Gateway picker. Hidden by default and revealed by
-                       renderGatewayChoice() in app.js only when the configured
-                       gateway is an online one, so the Manual GCash flow is
-                       never shown a choice it cannot act on. -->
-                  <div class="hidden mt-4" id="gatewayChoiceWrap">
-                    <p class="text-center text-[11px] font-bold uppercase tracking-wider text-white/40">Pay with</p>
-                    <div class="mt-2 grid grid-cols-2 gap-2" id="gatewayChoiceOptions"></div>
-                  </div>
-                  <button type="button" onclick="document.getElementById('discountCodeWrap').classList.toggle('hidden')" class="block mx-auto mt-3 text-xs font-bold text-white/55 hover:text-white underline underline-offset-2">Have a discount code?</button>
-                  <div class="hidden mt-3 space-y-2" id="discountCodeWrap">
-                    <div class="flex gap-2">
-                      <input type="text" id="discountCodeField" placeholder="Discount code" autocapitalize="characters" oninput="clearAppliedDiscount()" class="flex-1 min-w-0 border border-white/20 bg-white/10 text-white placeholder-white/40 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-white/40" />
-                      <button type="button" onclick="applyDiscountCode()" id="discountApplyBtn" class="shrink-0 border border-white/30 hover:bg-white/10 text-white font-bold px-4 py-2.5 rounded-xl text-xs uppercase transition-colors">Apply</button>
-                    </div>
-                    <p class="text-xs font-bold hidden" id="discountCodeMessage"></p>
-                  </div>
+                  <p id="discountCodeMessage" role="status" class="hidden"></p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==========================================================
-        <!-- ==========================================================
-             SECTION 12 -- FAQ.  Answers: what else do I need to know?
-             Eight questions only. The long technical FAQ moved to the
-             Help Center; these answers stay factual about what is tested.
-             ========================================================== -->
-        <section id="faq" data-exit class="fs fs-lift bg-white px-6 py-10 sm:py-20">
-          <div class="fs-body max-w-5xl mx-auto space-y-6 sm:space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-4">
-              <h2 class="h2-display text-title">Frequently Asked Questions</h2>
-              <p class="text-base text-body">More in the <a href="/help-support" onclick="navigateTo('help-support'); return false;" class="font-bold text-brand hover:underline">Help Center</a>.</p>
+        <section id="faq" class="studio-band" aria-labelledby="faq-title">
+          <div class="edition">
+            <div>
+              <h2 id="faq-title">Common questions</h2>
+              <a class="ink-link" href="/help-support">Visit the Help Center →</a>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-3 items-start" id="faqAccordion">
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">What is Studio Photuna?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+            <div id="faqAccordion">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-1" aria-expanded="false" onclick="toggleFaq(this)">What is Studio Photuna?</button></h3>
+                <div id="answer-1" class="faq-answer hidden">
                   <p class="text-sm text-body">Studio Photuna is Windows software for photo booth operators. It runs your camera, printer, templates, guest sessions and QR photo delivery from one app, so you can operate a professional photo booth without proprietary kiosk hardware.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">Do I need my own photo booth equipment?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-2" aria-expanded="false" onclick="toggleFaq(this)">Do I need my own photo booth equipment?</button></h3>
+                <div id="answer-2" class="faq-answer hidden">
                   <p class="text-sm text-body">Yes &mdash; Studio Photuna is the software layer, not the hardware. You bring a Windows 10/11 PC, a camera and a photo printer. A laptop on a tripod with an external camera is enough to get started; a kiosk enclosure is optional.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">What cameras can I use?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-3" aria-expanded="false" onclick="toggleFaq(this)">What cameras can I use?</button></h3>
+                <div id="answer-3" class="faq-answer hidden">
                   <p class="text-sm text-body">Studio Photuna controls Canon EOS, Nikon and Sony cameras over USB, giving full-resolution photos, live view and exposure control from the app. Canon EOS is tested on real hardware; Nikon (Z series and D-series DSLRs) and Sony are in beta. The app auto-detects supported devices, and any webcam works as a fallback.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">Can I create my own templates?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-4" aria-expanded="false" onclick="toggleFaq(this)">Can I create my own templates?</button></h3>
+                <div id="answer-4" class="faq-answer hidden">
                   <p class="text-sm text-body">Yes. The built-in template editor supports 4x6, 6x4, 2x6 and 6x2 layouts with a drag-and-drop photo placeholder, and each template can carry its own frames, overlays, logos and branding.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">Can I use Studio Photuna for a photo booth vendo?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-5" aria-expanded="false" onclick="toggleFaq(this)">Can I use Studio Photuna for a photo booth vendo?</button></h3>
+                <div id="answer-5" class="faq-answer hidden">
                   <p class="text-sm text-body">Yes. The guest flow is configurable, so you can run an attended event booth or a self-service booth where the guest picks a package, pays and completes the session without staff. Which steps appear is up to how you configure the event.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">Can I accept payments?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-6" aria-expanded="false" onclick="toggleFaq(this)">Can I accept payments?</button></h3>
+                <div id="answer-6" class="faq-answer hidden">
                   <p class="text-sm text-body">There is support for online and cash payment workflows, but what works depends on the payment gateway you configure and the hardware you pair with it. Not every payment method works with every setup &mdash; check the Help Center for your configuration.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">What computer do I need?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-7" aria-expanded="false" onclick="toggleFaq(this)">What computer do I need?</button></h3>
+                <div id="answer-7" class="faq-answer hidden">
                   <p class="text-sm text-body">A Windows 10 or 11 PC. Capture, template rendering and printing work offline; QR cloud sharing, session syncing and remote dashboard access need an internet connection at the venue.</p>
                 </div>
               </div>
 
-              <div class="faq-item card-faq">
-                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 text-left">
-                  <h3 class="font-bold text-title pr-4 text-sm sm:text-base">Is there a free trial?</h3>
-                  <i class="fa-solid fa-chevron-down text-muted text-xs transition-transform duration-300 shrink-0"></i>
-                </button>
-                <div class="faq-answer hidden px-5 sm:px-6 pb-5">
+              <div class="faq-item">
+                <h3><button type="button" aria-controls="answer-8" aria-expanded="false" onclick="toggleFaq(this)">Is there a free trial?</button></h3>
+                <div id="answer-8" class="faq-answer hidden">
                   <p class="text-sm text-body">Yes &mdash; 14 days, no credit card required, with 3 events and 5 templates. Photo exports are watermarked during the trial and become watermark-free once you upgrade.</p>
                 </div>
               </div>
@@ -1490,90 +1299,60 @@
           </div>
         </section>
 
-        <!-- ==========================================================
-             SECTION 13 -- FINAL CTA.  Answers: what should I do next?
-             Sticky panel inside a taller section so it recedes toward the
-             footer as the page ends.
-             ========================================================== -->
-        <section data-exit class="fs-block fs-lift bg-white min-h-[200svh]">
-          <div class="sticky top-0 h-screen h-[100svh] flex items-center justify-center px-6">
-            <div class="closing-panel w-full h-full rounded-none bg-navy-950 flex items-center justify-center overflow-hidden">
-              <div class="reveal max-w-3xl mx-auto text-center space-y-6 px-6">
-                <h2 class="h2-display text-white" style="font-weight: 800;">Ready to Build Your Booth?</h2>
-                <p class="text-base sm:text-lg text-white/70">Explore Studio Photuna or start your 14-day free trial.</p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                  <button onclick="startFreeTrial('final_cta')" class="btn-animation w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand hover:bg-brand-600 text-white px-7 py-3.5 text-sm font-extrabold transition-colors">
-                    Start Free Trial <i class="fa-solid fa-arrow-right text-xs"></i>
-                  </button>
-                  <a href="/demo" onclick="trackDemoLaunch('page','final_cta'); navigateTo('demo'); return false;" class="btn-animation w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-white/25 hover:bg-white/10 text-white px-7 py-3.5 text-sm font-extrabold transition-colors">Explore Demo</a>
-                </div>
-                <p class="text-xs font-bold text-white/45">No credit card required &middot; Cancel anytime</p>
+        <section class="studio-band finale">
+          <div class="edition spread">
+            <div>
+              <h2>Run your first session</h2>
+              <p>Connect your camera and run a test session free for 14 days.</p>
+              <div class="studio-actions">
+                <button onclick="startFreeTrial('final_cta')">Start free trial</button>
+                <a href="/demo" onclick="trackDemoLaunch('page','final_cta')">Explore demo</a>
               </div>
             </div>
+            <img src="/studio-party.webp" alt="Friends posing in a wedding booth" loading="lazy" width="640" height="640">
           </div>
         </section>
+        <script src="/studio.js" defer></script>
 
     </main>
 
-    <!-- Full-bleed panel with rounded top corners, flush to the bottom of the
-         page, with the copyright strip banded inside it rather than sitting
-         out on the white below. -->
-    <footer class="relative overflow-hidden bg-navy-950 rounded-t-[2.5rem]">
-      <div class="relative max-w-7xl mx-auto px-6 md:px-12 pt-14 md:pt-16 pb-14">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-            <div class="space-y-4">
-              <img src="/logo-light.png" width="1800" height="550" loading="lazy" alt="Studio Photuna" class="h-10 w-auto" onerror="this.onerror=null; this.src='/logo.png'; this.src='https://placehold.co/180x40/ffffff/111827?text=Studio+Photuna'" />
-              <p class="text-sm text-white/60 font-medium">Studio Photuna is photo booth business software that helps operators launch, run, and grow a Korean-style photobooth business — from event setup to guest delivery — on hardware they already own.</p>
-
-              <!-- Only Facebook, Instagram, and TikTok -->
-              <div class="socials flex gap-3">
-                <a href="https://www.facebook.com/studio.photuna/" target="_blank" class="social-dot" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/studio.photuna/" target="_blank" class="social-dot social-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@studio.photuna" target="_blank" class="social-dot" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-              </div>
-            </div>
-            <div>
-              <p class="font-bold text-white text-xs uppercase tracking-wider mb-4">Product</p>
-              <nav class="flex flex-col gap-2.5 text-sm text-white/70">
-                <a href="/demo" onclick="navigateTo('demo'); return false;" class="hover:text-brand transition-colors">Demo</a>
-                <a href="/#guest-experience" onclick="goToSection('guest-experience'); return false;" class="hover:text-brand transition-colors">Guest Experience</a>
-                <a href="/#operator" onclick="goToSection('operator'); return false;" class="hover:text-brand transition-colors">Operator Dashboard</a>
-                <a href="/hardware" onclick="navigateTo('hardware'); return false;" class="hover:text-brand transition-colors">Hardware</a>
-                <a href="/#pricing" onclick="goToSection('pricing'); return false;" class="hover:text-brand transition-colors">Pricing</a>
-              </nav>
-            </div>
-            <div>
-              <p class="font-bold text-white text-xs uppercase tracking-wider mb-4">Resources</p>
-              <nav class="flex flex-col gap-2.5 text-sm font-medium text-white/70">
-                <a href="/help-support" onclick="navigateTo('help-support'); return false;" class="hover:text-brand transition-colors">Help Center</a>
-                <a href="/download" onclick="navigateTo('download'); return false;" class="hover:text-brand transition-colors">Download the App</a>
-                <a href="/changelog" onclick="navigateTo('changelog'); return false;" class="hover:text-brand transition-colors">Changelog</a>
-                <a href="/account" onclick="navigateTo('account'); return false;" class="hover:text-brand transition-colors">My Account</a>
-              </nav>
-            </div>
-            <div>
-              <p class="font-bold text-white text-xs uppercase tracking-wider mb-4">Legal</p>
-              <nav class="flex flex-col gap-2.5 text-sm text-white/70">
-                <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); return false;" class="hover:text-brand transition-colors">Terms of Service</a>
-                <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); return false;" class="hover:text-brand transition-colors">Privacy Policy</a>
-                <a href="/refund-policy" onclick="navigateTo('refund-policy'); return false;" class="hover:text-brand transition-colors">Refund Policy</a>
-                <a href="/cookie-policy" onclick="navigateTo('cookie-policy'); return false;" class="hover:text-brand transition-colors">Cookie Policy</a>
-                <a href="/data-processing" onclick="navigateTo('data-processing'); return false;" class="hover:text-brand transition-colors">Data Processing</a>
-                <a href="/open-source-licenses" onclick="navigateTo('open-source-licenses'); return false;" class="hover:text-brand transition-colors">Open Source Licenses</a>
-                <a href="/privacy-request" onclick="navigateTo('privacy-request'); return false;" class="hover:text-brand transition-colors">Privacy Request</a>
-              </nav>
-            </div>
+    <footer class="studio-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/"><img src="/logo-dark.png" width="148" height="45" alt="Studio Photuna"></a>
+          <p>Photo booth software for events, kiosks and studios.</p>
+          <div><a href="https://www.facebook.com/studio.photuna/" target="_blank" rel="noopener" class="social-dot" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/studio.photuna/" target="_blank" rel="noopener" class="social-dot social-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@studio.photuna" target="_blank" rel="noopener" class="social-dot" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></div>
         </div>
+        <nav aria-label="Product">
+          <h2>Product</h2>
+          <a href="/#guest-experience">Guest experience</a>
+          <a href="/#operator">Operator dashboard</a>
+          <a href="/hardware">Hardware</a>
+          <a href="/demo">Demo</a>
+          <a href="/#pricing">Pricing</a>
+        </nav>
+        <nav aria-label="Resources">
+          <h2>Resources</h2>
+          <a href="/download">Download</a>
+          <a href="/help-support">Help Center</a>
+          <a href="/changelog">Changelog</a>
+          <a href="/account">My account</a>
+          <a href="/#faq">FAQs</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="/operator-agreement">Terms of service</a>
+          <a href="/privacy-framework">Privacy policy</a>
+          <a href="/refund-policy">Refund policy</a>
+          <a href="/cookie-policy">Cookie policy</a>
+          <a href="/data-processing">Data processing</a>
+          <a href="/open-source-licenses">Open source licenses</a>
+          <a href="/privacy-request">Privacy request</a>
+        </nav>
       </div>
-      <div class="relative bg-white/[0.05] border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50 font-bold tracking-tight">
-          <span>Copyright © 2026 Studio Photuna. All rights reserved.</span>
-          <div class="flex items-center gap-5">
-            <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); return false;" class="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); return false;" class="hover:text-white transition-colors">Terms of Service</a>
-          </div>
-        </div>
-      </div>
+      <div class="footer-base"><span>© 2026 Studio Photuna</span><a href="#top">Back to top ↑</a></div>
     </footer>
 
     <div class="modal-backdrop fixed inset-0 bg-[#111827]/50 backdrop-blur-md z-50 hidden place-items-center p-4" id="deleteAccountModal" aria-hidden="true">
@@ -1663,85 +1442,18 @@
       </div>
     </div>
 
-    <!-- Auth Modal — fullscreen gradient, matches in-app AuthGate design -->
-    <!-- Sign in / sign up. Mirrors the desktop app's AuthGate (src/components/AuthGate.js)
-         so an operator meets the same screen on the website and in the app. -->
-    <div class="fixed inset-0 z-50 hidden place-items-stretch overflow-auto px-4" id="authModal" aria-hidden="true"
-         style="background-attachment: fixed; background: linear-gradient(160deg, #3B82F6 0%, #2563EB 45%, #1E3A8A 100%); font-family: Inter, 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;">
-      <img src="/auth-bg.jpg" alt="" aria-hidden="true" class="pointer-events-none fixed inset-0 h-full w-full object-cover"
-           style="opacity:0.3; mix-blend-mode:luminosity" onerror="this.remove()" />
-
-      <!-- Logo and card share one centred column, so a tall form (sign-up on a
-           short window) scrolls instead of sliding over the logo. -->
-      <div class="relative z-10 flex min-h-full w-full flex-col items-center gap-6 py-8 [&>*:first-child]:mt-auto [&>*:last-child]:mb-auto">
-      <a href="/" onclick="closeAuthModal(); navigateTo('home'); return false;"
-         class="flex items-center" aria-label="Studio Photuna">
-        <img src="/logo.png" alt="Studio Photuna" class="h-20 sm:h-24 w-auto"
-             style="filter:brightness(0) invert(1)"
-             onerror="this.onerror=null;this.src='/logo-dark.png';this.style.filter='brightness(0) invert(1)'" />
-      </a>
-
-      <!-- Card -->
-      <div class="relative w-[92%] sm:w-[78%] md:w-[65%] lg:w-[60%] max-w-[560px] rounded-2xl bg-white px-7 py-8 shadow-[0_8px_28px_rgba(15,23,42,0.16)]"
-           role="dialog" aria-modal="true" aria-labelledby="authHeading">
-
-        <!-- Close -->
-        <button type="button" onclick="closeAuthModal()"
-                class="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full text-xl leading-none text-slate-400 transition hover:bg-slate-100 hover:text-slate-900"
-                aria-label="Close">&times;</button>
-
-        <!-- LANDING PANEL -->
-        <div id="authLandingPanel">
-          <h2 id="authHeading" class="text-[30px] font-bold leading-tight tracking-tight text-slate-900" style="font-family:'Fraunces', ui-serif, Georgia, serif">Let&rsquo;s get started</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-500">Sign in to your operator account, or create one to start a 14-day trial.</p>
-
-          <div class="mt-7 space-y-2.5">
-            <button type="button" onclick="startSignup()"
-                    class="flex h-12 w-full items-center justify-center rounded-lg bg-blue-600 text-[15px] font-semibold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0">
-              Create an account
-            </button>
-            <button type="button" onclick="setAuthMode('login')"
-                    class="flex h-12 w-full items-center justify-center rounded-lg border border-slate-300 bg-white text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50">
-              Sign in
-            </button>
+    <dialog id="authModal" aria-labelledby="authHeading">
+      <header class="access-bar">
+        <a href="/" aria-label="Studio Photuna home"><img src="/logo-dark.png" alt="Studio Photuna" width="122" height="38"></a>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close">×</button>
+      </header>
+      <div class="access-body">
+        <div id="authFormPanel">
+          <h2 id="authHeading">Welcome back.</h2>
+          <div class="access-switch">
+            <button class="auth-tab" type="button" data-auth-tab="login" onclick="setAuthMode('login')">Log in</button>
+            <button class="auth-tab" type="button" data-auth-tab="signup" onclick="startSignup()">Sign up</button>
           </div>
-
-          <div class="my-6 flex items-center gap-3">
-            <div class="h-px flex-1 bg-slate-200"></div>
-            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">or</span>
-            <div class="h-px flex-1 bg-slate-200"></div>
-          </div>
-
-          <!-- Google is the only working provider, as in the app. -->
-          <button type="button" onclick="signInWithGoogle()"
-                  class="flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50">
-            <svg viewBox="0 0 18 18" aria-hidden="true" class="h-5 w-5">
-              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.84 2.09-1.8 2.73v2.27h2.91c1.7-1.57 2.69-3.88 2.69-6.64z"/>
-              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.27c-.81.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33C2.44 15.98 5.48 18 9 18z"/>
-              <path fill="#FBBC05" d="M3.96 10.71c-.18-.54-.28-1.11-.28-1.71s.1-1.17.28-1.71V4.96H.96C.35 6.17 0 7.55 0 9s.35 2.83.96 4.04l3-2.33z"/>
-              <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/>
-            </svg>
-            Continue with Google
-          </button>
-
-          <p class="mt-6 text-center text-[11px] leading-5 text-slate-400">
-            By continuing you agree to our
-            <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Terms</a>
-            and
-            <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Privacy Policy</a>.
-          </p>
-        </div>
-
-        <!-- FORM PANEL (login / signup) -->
-        <div id="authFormPanel" class="hidden">
-          <button type="button" onclick="showAuthLanding()"
-                  class="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 transition hover:text-slate-900">
-            <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-            Back
-          </button>
-
-          <!-- Sign-up progress: the head start is real (they chose to sign up), and
-               only two concrete steps remain. Shown for sign-up only. -->
           <div id="signupProgress" class="mb-6 hidden" aria-live="polite">
             <div class="mb-2 flex items-baseline justify-between">
               <span class="text-[12px] font-semibold text-slate-900" id="signupProgressLabel">You&rsquo;re on your way</span>
@@ -1755,11 +1467,6 @@
               <li data-step="account" class="flex items-center justify-center gap-1.5"><span class="step-dot"></span>Create account</li>
               <li data-step="downloaded" class="flex items-center justify-end gap-1.5"><span class="step-dot"></span>Download app</li>
             </ol>
-          </div>
-
-          <div class="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
-            <button class="auth-tab rounded-lg px-4 py-2.5 text-sm font-semibold transition" type="button" data-auth-tab="login" onclick="setAuthMode('login')">Sign In</button>
-            <button class="auth-tab rounded-lg px-4 py-2.5 text-sm font-semibold transition" type="button" data-auth-tab="signup" onclick="startSignup()">Sign Up</button>
           </div>
 
           <form class="auth-form space-y-4" id="authForm" novalidate>
@@ -1800,17 +1507,44 @@
                     class="mt-2 flex h-12 w-full items-center justify-center rounded-lg bg-blue-600 text-[15px] font-semibold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none">Login</button>
             <p class="auth-message hidden rounded-2xl border px-4 py-3 text-sm" id="authMessage" role="status"></p>
           </form>
-        </div>
+          <div id="googleAccess">
+          <div class="my-6 flex items-center gap-3">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400">or</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
 
+          <!-- Google is the only working provider, as in the app. -->
+          <button type="button" onclick="signInWithGoogle()"
+                  class="flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50">
+            <svg viewBox="0 0 18 18" aria-hidden="true" class="h-5 w-5">
+              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.13-.84 2.09-1.8 2.73v2.27h2.91c1.7-1.57 2.69-3.88 2.69-6.64z"/>
+              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.27c-.81.54-1.84.86-3.05.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33C2.44 15.98 5.48 18 9 18z"/>
+              <path fill="#FBBC05" d="M3.96 10.71c-.18-.54-.28-1.11-.28-1.71s.1-1.17.28-1.71V4.96H.96C.35 6.17 0 7.55 0 9s.35 2.83.96 4.04l3-2.33z"/>
+              <path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.48 0 2.44 2.02.96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <p class="mt-6 text-center text-[11px] leading-5 text-slate-400">
+            By continuing you agree to our
+            <a href="/operator-agreement" onclick="navigateTo('operator-agreement'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Terms</a>
+            and
+            <a href="/privacy-framework" onclick="navigateTo('privacy-framework'); closeAuthModal(); return false;" class="font-semibold text-slate-600 underline underline-offset-2 hover:text-slate-900">Privacy Policy</a>.
+          </p>
+
+          </div>
+        </div>
+        <img class="studio-photo" id="accessArt" width="640" height="640" alt="">
       </div>
-      </div>
-    </div>
+    </dialog>
 
     <!-- Manual GCash QR Payment Modal (bridge solution until PayMongo/Stripe go live) -->
     <div class="modal-backdrop fixed inset-0 bg-[#111827]/50 backdrop-blur-md z-50 hidden place-items-center p-4" id="gcashModal" aria-hidden="true">
       <div class="w-full max-w-2xl bg-white border border-line rounded-3xl shadow-luxe overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="gcashTitle">
         <!-- Header -->
         <div class="flex items-center justify-between px-8 py-5 border-b border-line">
+          <img class="studio-photo" src="/studio-terminal.webp" width="640" height="640" alt="" loading="lazy">
           <div>
             <h2 id="gcashTitle" class="text-xl font-black text-title">Pay via GCash</h2>
             <p class="text-xs text-muted mt-0.5">We'll verify and activate your plan manually — usually within a day.</p>
@@ -1840,7 +1574,9 @@
           <!-- Right: proof form -->
           <form class="flex flex-col gap-4 p-8" id="gcashProofForm">
             <p class="text-xs font-extrabold text-title uppercase tracking-wider">Payment Details</p>
+            <label for="gcashSenderName">GCash account name</label>
             <input id="gcashSenderName" type="text" placeholder="GCash account name" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required />
+            <label for="gcashReferenceNumber">Reference number</label>
             <input id="gcashReferenceNumber" type="text" placeholder="Reference number (13 characters)" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required minlength="6" />
             <div>
               <label for="gcashScreenshot" class="block text-xs font-bold text-title mb-2">Receipt screenshot <span class="text-red-500">*</span></label>

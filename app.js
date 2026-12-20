@@ -369,9 +369,10 @@ function spawnToast(title, description, iconClass = 'fa-circle-check', type = 'i
   setTimeout(() => { toast.classList.add('opacity-0', 'transition-opacity', 'duration-500'); setTimeout(() => toast.remove(), 500); }, 4000);
 }
 
-function openAuthModal(mode = "landing") {
-  authModal.classList.remove("hidden"); authModal.classList.add("grid"); authModal.setAttribute("aria-hidden", "false"); setAuthMessage("");
-  if (mode === "signup") { startSignup(); } else { showAuthLanding(); }
+function openAuthModal(mode = "login") {
+  if (!authModal.open) authModal.showModal();
+  if (mode === "signup") startSignup();
+  else setAuthMode("login");
 }
 
 // ── Sign-up progress (endowed progress) ───────────────────────────────────
@@ -443,9 +444,12 @@ function updateAuthSubmitState() {
   const consent = document.getElementById("consentCheck");
   authSubmit.disabled = authMode === "signup" && !consent?.checked;
 }
-function closeAuthModal() { authModal.classList.add("hidden"); authModal.classList.remove("grid"); authModal.setAttribute("aria-hidden", "true"); }
-function showAuthLanding() { document.getElementById("authLandingPanel").classList.remove("hidden"); document.getElementById("authFormPanel").classList.add("hidden"); }
-function showAuthForm() { document.getElementById("authLandingPanel").classList.add("hidden"); document.getElementById("authFormPanel").classList.remove("hidden"); setTimeout(() => document.getElementById("authEmail").focus(), 50); }
+function closeAuthModal() { authModal.close(); }
+
+authModal.addEventListener("close", () => {
+  authForm.reset();
+  if (authPassword.type === "text") toggleAuthPassword();
+});
 
 // Shared handler for every "Start Free Trial" / "Sign Up Free" CTA (hero,
 // pricing trial card, demo feedback prompt). A signed-in visitor should
@@ -515,13 +519,16 @@ async function sendPasswordReset() {
 
 function setAuthMode(mode) {
   authMode = mode;
-  showAuthForm();
+  if (authPassword.type === "text") toggleAuthPassword();
+  const signingUp = mode === "signup";
+  document.getElementById("authHeading").textContent = signingUp ? "Create your account." : "Welcome back.";
+  document.getElementById("accessArt").src = signingUp ? "/studio-signup.webp" : "/studio-login.webp";
+  document.getElementById("googleAccess").hidden = signingUp;
+  authModal.scrollTop = 0;
   setAuthMessage("");
   document.querySelectorAll(".auth-tab").forEach((tab) => {
     const isActive = tab.dataset.authTab === mode;
-    tab.classList.toggle("active", isActive);
-    tab.classList.toggle("bg-white", isActive); tab.classList.toggle("text-slate-900", isActive); tab.classList.toggle("shadow-sm", isActive);
-    tab.classList.toggle("text-slate-500", !isActive);
+    tab.setAttribute("aria-pressed", String(isActive));
   });
   document.getElementById("authNameField")?.classList.toggle("hidden", mode !== "signup");
   authName.toggleAttribute("required", mode === "signup");
@@ -532,7 +539,8 @@ function setAuthMode(mode) {
   const authForgotLinkEl = document.getElementById("authForgotLink");
   if (authForgotLinkEl) authForgotLinkEl.classList.toggle("hidden", mode !== "login");
   authPassword.setAttribute("placeholder", mode === "signup" ? "Create a password" : "Enter your password");
-  authSubmit.textContent = mode === "signup" ? "Create account" : "Login";
+  authSubmit.textContent = signingUp ? "Create account" : "Log in";
+  (signingUp ? authName : document.getElementById("authEmail")).focus({ preventScroll: true });
   updateAuthSubmitState();
 }
 
@@ -1189,6 +1197,7 @@ function setBillingPlan(plan) {
   clearAppliedDiscount(); // discount validity/eligibility can differ per billing cycle -- require re-checking
   billingToggleButtons.forEach((button) => {
     const isActive = button.dataset.billing === selectedBilling;
+    button.setAttribute("aria-pressed", String(isActive));
     button.classList.toggle("active", isActive); button.classList.toggle("bg-white", isActive); button.classList.toggle("text-title", isActive);
     if (isActive) { button.classList.add("shadow-sm"); } else { button.classList.remove("shadow-sm"); }
   });
@@ -1212,7 +1221,7 @@ function setBillingPlan(plan) {
 }
 
 billingToggleButtons.forEach((button) => {
-  button.addEventListener("click", () => { setBillingPlan(button.dataset.billing); spawnToast("Billing Plan Updated", `Switched pricing plan views to ${button.dataset.billing}.`, "fa-solid fa-sync", "success"); });
+  button.addEventListener("click", () => { setBillingPlan(button.dataset.billing); });
 });
 
 // ===================================================================
@@ -2827,21 +2836,19 @@ function toggleReviewForm() {
 function toggleFaq(btn) {
   const item = btn.closest(".faq-item");
   const answer = item.querySelector(".faq-answer");
-  const chevron = btn.querySelector("i");
   if (!answer) return;
   // Close other open FAQs
   document.querySelectorAll(".faq-item").forEach(other => {
     if (other !== item) {
       other.querySelector(".faq-answer")?.classList.add("hidden");
       other.classList.remove("is-open");
-      const otherChevron = other.querySelector("button i");
-      if (otherChevron) otherChevron.style.transform = "";
+      other.querySelector("button").setAttribute("aria-expanded", "false");
     }
   });
   answer.classList.toggle("hidden");
   const isOpen = !answer.classList.contains("hidden");
   item.classList.toggle("is-open", isOpen);
-  if (chevron) chevron.style.transform = isOpen ? "rotate(180deg)" : "";
+  btn.setAttribute("aria-expanded", String(isOpen));
 }
 
 // ===================================================================
@@ -3051,7 +3058,8 @@ async function initBookingSuccessPage() {
   if (!statusMsg || !supabaseClient) return;
   const params = new URLSearchParams(window.location.search);
   const bookingId = params.get("booking_id");
-  if (!bookingId) { statusMsg.textContent = ""; return; }
+  if (!bookingId) return;
+  statusMsg.textContent = "Checking your deposit…";
 
   // PayPal doesn't confirm payment via webhook in this flow -- after the
   // guest approves on paypal.com it redirects back here with `token` (the
@@ -3088,7 +3096,7 @@ async function initBookingSuccessPage() {
     });
   } catch (err) {
     console.error("Booking payment verification error:", err);
-    statusMsg.textContent = "";
+    statusMsg.textContent = "We couldn’t confirm the deposit. Check your email or contact support.";
   }
 }
 
@@ -3286,8 +3294,41 @@ function handleCheckoutRedirectResult() {
   update();
 })();
 
-function toggleMobileMenu() { const menu = document.getElementById("mobile-menu"); menu.classList.toggle("hidden"); }
-if (hamburger) hamburger.onclick = toggleMobileMenu;
+if (hamburger) {
+  const menu = document.getElementById("mobile-menu");
+  const resources = document.querySelector(".studio-resources");
+  function setMenu(open) {
+    menu.classList.toggle("hidden", !open);
+    hamburger.setAttribute("aria-expanded", String(open));
+    hamburger.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    if (open) closeDropdown();
+  }
+  hamburger.onclick = () => setMenu(menu.classList.contains("hidden"));
+  menu.addEventListener("click", () => setMenu(false), true);
+  function dismiss(event) {
+    if (!menu.contains(event.target) && !hamburger.contains(event.target)) setMenu(false);
+    if (!resources.contains(event.target)) resources.open = false;
+  }
+  document.addEventListener("pointerdown", dismiss);
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (resources.open) {
+      resources.open = false;
+      resources.querySelector("summary").focus();
+    } else if (!menu.classList.contains("hidden")) {
+      setMenu(false);
+      hamburger.focus();
+    }
+  });
+  matchMedia("(min-width:1024px)").addEventListener("change", () => {
+    setMenu(false);
+    resources.open = false;
+  });
+  for (const link of document.querySelectorAll(".studio-nav a, #mobile-menu a")) {
+    if (!link.hash && link.pathname === location.pathname) link.setAttribute("aria-current", "page");
+  }
+}
 
 // Guarded as a single block since all 4 elements only exist on the
 // book-event page -- on any other page these are null, and an unguarded
@@ -4421,4 +4462,16 @@ async function generateInvoice(proofId) {
     if (invoiceWindow) { invoiceWindow.document.write(invoiceHTML); invoiceWindow.document.close(); }
     else { spawnToast("Popup Blocked", "Please allow popups to view the invoice.", "fa-solid fa-circle-exclamation", "warning"); }
   } catch (err) { spawnToast("Invoice Error", err.message, "fa-solid fa-circle-exclamation", "warning"); }
+}
+
+// Let narrow screens reach the document before the full table of contents.
+const contentsButton = document.querySelector('.reading-layout nav button');
+if (contentsButton) {
+  contentsButton.addEventListener('click', () => {
+    const expanded = contentsButton.getAttribute('aria-expanded') === 'true';
+    contentsButton.setAttribute('aria-expanded', String(!expanded));
+  });
+  document.getElementById('documentLinks').addEventListener('click', event => {
+    if (event.target.closest('a')) contentsButton.setAttribute('aria-expanded', 'false');
+  });
 }

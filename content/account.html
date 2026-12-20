@@ -1,21 +1,29 @@
-      <div class="px-6 py-12 max-w-7xl mx-auto space-y-8">
-        <div class="text-center space-y-3">
-          <h1 class="h1-display text-title text-4xl sm:text-6xl">Your Studio Photuna Account</h1>
-          <p class="text-lg text-body max-w-2xl mx-auto">Manage active subscription plans, edit system credentials, and view verified license metrics.</p>
+      <div class="workspace-page account-space">
+        <div id="signedOutPanel" class="page-lead">
+          <div>
+            <h1>Your account.</h1>
+            <p>Log in to manage your booth devices, view receipts and update your profile.</p>
+            <div class="actions">
+              <button type="button" onclick="openAuthModal('login')">Log in</button>
+              <button type="button" class="new-account" onclick="openAuthModal('signup')">Create an account</button>
+            </div>
+          </div>
+          <img class="studio-photo" src="/studio-console.webp" width="640" height="640" alt="">
         </div>
 
-        <!-- Signed Out fallback warning -->
-        <div class="bg-white border border-line rounded-3xl p-8 max-w-2xl mx-auto text-center space-y-6 shadow-sm" id="signedOutPanel">
-          <h2 class="text-3xl font-extrabold text-title">Account Security</h2>
-          <p class="text-sm text-body leading-relaxed">This workspace displays profile records only after logging in. Start a free trial or input credentials to continue.</p>
-          <button onclick="openAuthModal('login')" class="btn-animation bg-purple hover:bg-purple-dark text-white font-bold px-8 py-3 rounded-full text-sm">
-            Sign In Now
-          </button>
-        </div>
-
-        <!-- Signed In Active Profile Console -->
-        <div class="bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-luxe max-w-5xl mx-auto space-y-8 hidden" id="accountPanel">
-          <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-line">
+        <div class="hidden" id="accountPanel">
+          <header class="account-intro">
+            <div>
+              <h1>Your account.</h1>
+              <nav aria-label="Account sections">
+                <a href="#billingHistoryPanel">Billing</a>
+                <a href="#accountDevicesPanel">Booth devices</a>
+                <a href="#settings">Profile and security</a>
+              </nav>
+            </div>
+            <img class="studio-photo" src="/studio-console.webp" width="640" height="640" alt="">
+          </header>
+          <div class="identity">
             <!-- Profile photo updater -->
             <div class="flex flex-col items-center gap-2">
               <div class="w-24 h-24 rounded-3xl bg-purple/10 border border-line flex items-center justify-center text-3xl font-extrabold text-purple overflow-hidden" id="avatarPreview"></div>
@@ -26,7 +34,7 @@
             </div>
             <div class="text-center sm:text-left space-y-1">
               <h2 class="text-2xl font-black text-title" id="profileName">Account Profile</h2>
-              <p class="text-sm text-muted" id="profileMeta">Syncing data safely from Supabase servers...</p>
+              <p class="text-sm text-muted" id="profileMeta">Loading profile…</p>
             </div>
           </div>
 
@@ -117,21 +125,21 @@
           </div>
 
           <!-- Setting Configurations Forms -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 divide-y divide-line md:divide-y-0">
+          <div id="settings">
             <!-- Edit Profile -->
             <div class="space-y-4 pt-6 first:pt-0 md:pt-0">
-              <h3 class="text-lg font-black text-title border-b border-line pb-2">Edit Profile details</h3>
+              <h3 class="text-lg font-black text-title border-b border-line pb-2">Profile details</h3>
               <form class="auth-form space-y-3" id="profileForm">
                 <div class="space-y-1.5">
-                  <label class="text-xs font-extrabold text-title uppercase">Full Name</label>
+                  <label for="profileFullName">Full Name</label>
                   <input id="profileFullName" type="text" autocomplete="name" class="w-full border border-line rounded-xl px-4 py-2.5 text-xs outline-none focus:border-purple" />
                 </div>
                 <div class="space-y-1.5">
-                  <label class="text-xs font-extrabold text-title uppercase">Company Name</label>
+                  <label for="profileCompany">Company Name</label>
                   <input id="profileCompany" type="text" autocomplete="organization" class="w-full border border-line rounded-xl px-4 py-2.5 text-xs outline-none focus:border-purple" />
                 </div>
                 <div class="space-y-1.5">
-                  <label class="text-xs font-extrabold text-title uppercase">Contact Number</label>
+                  <label for="profilePhone">Contact Number</label>
                   <input id="profilePhone" type="tel" autocomplete="tel" class="w-full border border-line rounded-xl px-4 py-2.5 text-xs outline-none focus:border-purple" />
                 </div>
                 <button class="btn-animation w-full bg-purple hover:bg-purple-dark text-white font-bold py-2.5 rounded-xl text-xs uppercase" type="submit">Save Profile</button>
@@ -140,29 +148,29 @@
 
             <!-- Password Form -->
             <div class="space-y-4 pt-6 first:pt-0 md:pt-0">
-              <h3 class="text-lg font-black text-title border-b border-line pb-2">Change Password</h3>
+              <h3 class="text-lg font-black text-title border-b border-line pb-2">Change password</h3>
               <form class="auth-form space-y-3" id="passwordForm">
                 <div class="space-y-1.5">
-                  <label class="text-xs font-extrabold text-title uppercase">Current Password</label>
+                  <label for="currentPassword">Current Password</label>
                   <input id="currentPassword" type="password" autocomplete="current-password" class="w-full border border-line rounded-xl px-4 py-2.5 text-xs outline-none focus:border-purple" required />
                 </div>
                 <div class="space-y-1.5">
-                  <label class="text-xs font-extrabold text-title uppercase">New Password</label>
+                  <label for="newPassword">New Password</label>
                   <input id="newPassword" type="password" autocomplete="new-password" minlength="8" class="w-full border border-line rounded-xl px-4 py-2.5 text-xs outline-none focus:border-purple" required />
                 </div>
                 <div class="space-y-1.5">
-                  <label class="text-xs font-extrabold text-title uppercase">Confirm Password</label>
+                  <label for="confirmPassword">Confirm Password</label>
                   <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" class="w-full border border-line rounded-xl px-4 py-2.5 text-xs outline-none focus:border-purple" required />
                 </div>
-                <button class="btn-animation w-full bg-purple hover:bg-purple-dark text-white font-bold py-2.5 rounded-xl text-xs uppercase" type="submit">Change Password</button>
+                <button class="btn-animation w-full bg-purple hover:bg-purple-dark text-white font-bold py-2.5 rounded-xl text-xs uppercase" type="submit">Change password</button>
               </form>
             </div>
           </div>
 
-          <div class="text-center text-xs font-bold" id="accountStatusMessage"></div>
+          <div class="text-center text-xs font-bold" id="accountStatusMessage" role="status"></div>
 
           <!-- Danger Zone: self-service account deletion (Data Privacy Act of 2012, RA 10173) -->
-          <div class="border-2 border-red-200 rounded-2xl p-6 bg-red-50 space-y-4">
+          <div class="delete-section space-y-4">
             <h3 class="text-lg font-black text-red-700 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Delete Account</h3>
             <div class="text-sm text-red-900/80 space-y-2 leading-relaxed">
               <p>Deleting your account is <strong>permanent and cannot be undone</strong>. This exercises your right to erasure under the Data Privacy Act of 2012 (RA 10173). When you confirm, we immediately:</p>

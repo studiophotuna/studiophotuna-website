@@ -296,6 +296,9 @@ ${scriptsFooter}`;
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <meta name="twitter:image" content="${SOCIAL_IMAGE}" />${structuredDataTag}
 ${head}
+${page.bare ? "" : '    <link rel="stylesheet" href="/access.css" />\n'}    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/finishing.css" />
+    <script src="/motion.js" defer></script>
   </head>
   <body class="bg-white text-[#5f6678] font-sans overflow-x-hidden custom-scrollbar" data-view="${page.viewId}">
 

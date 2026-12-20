@@ -1,19 +1,12 @@
-      <div class="px-6 py-16 sm:py-24 max-w-lg mx-auto">
-        <div class="bg-white border border-line rounded-3xl shadow-luxe p-8 sm:p-10 text-center space-y-6">
-          <div class="relative w-24 h-24 mx-auto">
-            <span class="absolute -top-1 left-3 w-2 h-2 rounded-full bg-yellow-400"></span>
-            <span class="absolute top-4 -right-2 w-1.5 h-3.5 rounded-full bg-brand rotate-12"></span>
-            <span class="absolute -bottom-1 right-5 w-2 h-2 rounded-full bg-green-400"></span>
-            <span class="absolute bottom-3 -left-2 w-1.5 h-1.5 rounded-full bg-purple"></span>
-            <div class="relative z-10 w-24 h-24 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-4xl">
-              <i class="fa-solid fa-circle-check"></i>
-            </div>
-          </div>
+      <div class="checkout">
+        <img class="studio-photo" src="/studio-deposit.webp" width="640" height="640" alt="">
+        <div class="result-copy">
+
           <div class="space-y-2">
-            <h1 class="h1-display text-title text-3xl sm:text-4xl">Deposit Received!</h1>
-            <p class="text-base text-body max-w-sm mx-auto">Your deposit of <strong id="bookingPaymentAmount" class="text-green-700">—</strong> has been received. We'll verify it shortly to confirm your event slot.</p>
+            <h1>Booking deposit</h1>
+            <p id="bookingPaymentSummary"><strong id="bookingPaymentAmount"></strong></p>
           </div>
-          <p class="text-sm text-muted" id="bookingPaymentStatusMessage"></p>
+          <p class="text-sm text-muted" role="status" id="bookingPaymentStatusMessage">Use the link from checkout to see your deposit status.</p>
 
           <div id="bookingPaymentReceiptDetails" class="hidden text-left divide-y divide-line border-t border-b border-line">
             <div class="flex items-center justify-between gap-3 py-3">
@@ -48,9 +41,7 @@
             <button onclick="navigateTo('home')" class="btn-animation bg-brand hover:bg-brand-600 text-white font-extrabold px-8 py-3.5 rounded-full text-sm uppercase shadow-sm">
               Back to Home
             </button>
-            <button onclick="navigateTo('home')" class="btn-animation border border-line hover:bg-grey text-title font-extrabold px-8 py-3.5 rounded-full text-sm uppercase">
-              Book Another Event
-            </button>
+
           </div>
           <p class="text-xs text-muted pt-2">Your confirmation will be sent from <a href="mailto:notification@studiophotuna.com" class="text-brand font-bold hover:underline">notification@studiophotuna.com</a>. Questions? <a href="mailto:support@studiophotuna.com" class="text-brand font-bold hover:underline">Contact support</a>.</p>
         </div>

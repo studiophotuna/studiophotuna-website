@@ -1,24 +1,7 @@
-# Third-party photography
+# Site imagery
 
-Stock photographs used on the site, with their source and licence. All are
-free for commercial use with no attribution required; this file exists so the
-provenance of each file is traceable, not because attribution is obligatory.
+The three use-*.webp scenes, keepsakes.webp and four hw-*.webp product illustrations were generated with OpenAI image generation for this design. Each was extracted from a four-image sheet and encoded as WebP. They illustrate possible setups and prints. They do not document actual customer events or certify equipment compatibility. The phone graphic is decorative.
 
-| File | Subject | Source | Licence |
-|---|---|---|---|
-| `hw-camera.webp` | Canon EOS DSLR | Unsplash `photo-1495707902641-75cac588d2e9` | Unsplash License |
-| `hw-computer.webp` | Dell laptop, Windows lock screen | Pexels photo 1466609 | Pexels License |
-| `hw-printer.webp` | Dye-sublimation photo printer mid-print | Pexels photo 39618381 | Pexels License |
-| `hw-payment.webp` | Card terminal with phone tap | Unsplash `photo-1556742049-0cfed4f6a45d` | Unsplash License |
-| `use-event.webp` | Wedding reception toast | Pexels photo 13434437 | Pexels License |
-| `use-vendo.webp` | Unattended self-service kiosk | Pexels photo 27758885 | Pexels License |
-| `use-start.webp` | DSLR on a tripod in a studio | Pexels photo 8389704 | Pexels License |
+The original Unsplash and Pexels credits for the replaced files remain in Git history. The branded strips, authentication photo and app captures are unchanged.
 
-Each was cropped to 4:3, resized to 800x600 and re-encoded as WebP at quality
-74. The whole set is 172 KB.
-
-Photographs were chosen to match claims that are already made in the copy
-rather than for decoration: the camera is a Canon EOS because Canon EOS is the
-family tested on real hardware, the laptop shows Windows because the app is
-Windows-only, and the printer is a dye-sublimation unit with the CMY ribbon
-panels visible on the emerging print because the copy specifies dye-sub.
+The studio-*.webp scenes were generated with OpenAI image generation using keepsakes.webp as the reference for light, color and material. They are illustrative scenes, separate from the actual app screenshots. The original keepsakes.webp is used directly in the homepage hero.
