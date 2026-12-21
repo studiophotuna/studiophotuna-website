@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Studio Photuna | Photo Booth Business Software</title>
-    <meta name="description" content="Photo booth software for operators: build custom templates and branding, configure events and guest flow, take payments, capture and print photos, and deliver digital copies by QR gallery. 14-day free trial." />
+    <title>Studio Photuna | Photo Booth Software for Windows</title>
+    <meta name="description" content="Capture photos, design custom print layouts and share QR galleries with Studio Photuna for Windows. Try it free for 14 days." />
     <link rel="canonical" href="https://studiophotuna.com/" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Studio Photuna" />
-    <meta property="og:title" content="Studio Photuna | Photo Booth Business Software" />
-    <meta property="og:description" content="Photo booth software for operators: build custom templates and branding, configure events and guest flow, take payments, capture and print photos, and deliver digital copies by QR gallery. 14-day free trial." />
+    <meta property="og:title" content="Studio Photuna | Photo Booth Software for Windows" />
+    <meta property="og:description" content="Capture photos, design custom print layouts and share QR galleries with Studio Photuna for Windows. Try it free for 14 days." />
     <meta property="og:url" content="https://studiophotuna.com/" />
     <meta property="og:image" content="https://studiophotuna.com/logo-dark.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Studio Photuna | Photo Booth Business Software" />
-    <meta name="twitter:description" content="Photo booth software for operators: build custom templates and branding, configure events and guest flow, take payments, capture and print photos, and deliver digital copies by QR gallery. 14-day free trial." />
+    <meta name="twitter:title" content="Studio Photuna | Photo Booth Software for Windows" />
+    <meta name="twitter:description" content="Capture photos, design custom print layouts and share QR galleries with Studio Photuna for Windows. Try it free for 14 days." />
     <meta name="twitter:image" content="https://studiophotuna.com/logo-dark.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Studio Photuna","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10 / 11","description":"Photo booth business software for operators: event setup, template design, configurable guest flow, payment workflows, printing, and QR guest gallery delivery.","url":"https://studiophotuna.com","offers":{"@type":"AggregateOffer","priceCurrency":"PHP","lowPrice":"1800","highPrice":"11400","offerCount":"2"},"publisher":{"@type":"Organization","name":"Studio Photuna","url":"https://studiophotuna.com"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Studio Photuna","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 / 11","description":"Windows photo booth software for camera control, template design, guest sessions, printing and QR photo delivery. Operators can connect their own payment providers.","url":"https://studiophotuna.com","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"30","highPrice":"190","offerCount":"2"},"publisher":{"@type":"Organization","name":"Studio Photuna","url":"https://studiophotuna.com"}}</script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     
@@ -1039,8 +1039,8 @@
         <section id="hero" aria-labelledby="home-title">
           <div class="studio-intro">
             <div>
-              <h1 id="home-title">Run your photo booth from one app.</h1>
-              <p>Use Studio Photuna to set up your booth, take payments and turn guest photos into custom prints.</p>
+              <h1 id="home-title">Run your photo booth on Windows.</h1>
+              <p>Connect your camera, design photo strips and give guests a print or a QR gallery to take home.</p>
               <div class="studio-actions">
                 <button onclick="startFreeTrial('hero')">Start 14-day free trial</button>
                 <a href="/demo" onclick="trackDemoLaunch('page','hero'); navigateTo('demo'); return false;">Explore demo</a>
@@ -1165,8 +1165,8 @@
               </article>
               <article>
                 <img src="/hw-payment.webp" alt="Phone on a wooden stand" width="800" height="600" loading="lazy">
-                <h3>Payments</h3>
-                <p>Choose a payment gateway and check which hardware it requires.</p>
+                <h3>Guest payments</h3>
+                <p>Connect your own provider or use compatible cash hardware.</p>
               </article>
             </div>
           </div>
@@ -1176,7 +1176,7 @@
           <div class="edition">
             <div class="plan-heading">
               <div>
-                <h2 id="pricing-title">Choose your plan</h2>
+                <h2 id="pricing-title">Choose your software plan</h2>
                 <p>Start free for 14 days. Switch to Pro when you’re ready.</p>
               </div>
               <div class="billing-toggle" role="group" aria-label="Pro billing cycle">
@@ -1187,7 +1187,7 @@
             <div class="plans">
               <div class="plan">
                 <h3>Free trial</h3>
-                <div class="plan-price">₱0 <small>for 14 days</small></div>
+                <div class="plan-price">US$0 <small>for 14 days</small></div>
                 <p class="plan-note">Try your own setup at real events. No credit card required.</p>
                 <button class="plan-action" onclick="openTrialInfoModal()">Start free trial</button>
                 <ul>
@@ -1200,34 +1200,27 @@
               <div class="plan plan-pro">
                 <h3>Studio Photuna Pro</h3>
                 <div class="plan-price" aria-live="polite" aria-atomic="true">
-                  <span id="proPlanPrice">₱950<small>/mo</small></span>
-                  <s id="proPlanAnchor">₱1,800</s>
+                  <span id="proPlanPrice">US$15.83<small>/mo</small></span>
+                  <s id="proPlanAnchor">US$30</s>
                 </div>
-                <p class="plan-note" id="proPlanNote">₱11,400 billed yearly — ₱10,200 less than paying month to month.</p>
-                <button class="plan-action" id="proPlanCta" onclick="handleSubscribePlan('proPlanCta')">Choose Yearly</button>
+                <p class="plan-note" id="proPlanNote">US$190 billed yearly. Paddle renews automatically until canceled.</p>
+
+                <button type="button" id="paddleLiveCta" class="plan-action" style="background:var(--action);color:white;border-color:transparent" hidden>Pay US$190/year with Paddle</button>
+                <p class="plan-note" role="status" hidden id="paddleLiveStatus"></p>
                 <ul class="space-y-1.5 sm:space-y-2.5 pt-2 sm:pt-3 text-sm font-medium text-white/90" id="proPlanDetails">
-                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>50 events per billing cycle</span></li>
+                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>50 events per year</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>100 custom templates</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>Use on up to 5 booth devices</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>No watermark on prints or downloads</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>Galleries kept for 12 months</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>Priority support</span></li>
                   </ul>
-                <div id="gatewayChoiceWrap" class="hidden">
-                  <p>Pay with</p>
-                  <div id="gatewayChoiceOptions"></div>
-                </div>
+
                 <div class="plan-extras">
                   <span>Secure checkout · Cancel any time</span>
-                  <button aria-expanded="false" aria-controls="discountCodeWrap" onclick="this.setAttribute('aria-expanded', !document.getElementById('discountCodeWrap').classList.toggle('hidden'))">Have a discount code?</button>
+
                 </div>
-                <div id="discountCodeWrap" class="hidden">
-                  <div class="flex gap-2">
-                    <input type="text" id="discountCodeField" aria-label="Discount code" placeholder="Discount code" autocapitalize="characters" oninput="clearAppliedDiscount()">
-                    <button type="button" onclick="applyDiscountCode()" id="discountApplyBtn">Apply</button>
-                  </div>
-                  <p id="discountCodeMessage" role="status" class="hidden"></p>
-                </div>
+
               </div>
             </div>
           </div>
@@ -1243,7 +1236,7 @@
               <div class="faq-item">
                 <h3><button type="button" aria-controls="answer-1" aria-expanded="false" onclick="toggleFaq(this)">What is Studio Photuna?</button></h3>
                 <div id="answer-1" class="faq-answer hidden">
-                  <p class="text-sm text-body">Studio Photuna is Windows software for photo booth operators. It runs your camera, printer, templates, guest sessions and QR photo delivery from one app, so you can operate a professional photo booth without proprietary kiosk hardware.</p>
+                  <p class="text-sm text-body">Studio Photuna is Windows software for photo booth operators. A monthly or annual subscription gives you access to camera control, custom templates, printing, guest sessions and QR photo delivery. You supply the equipment.</p>
                 </div>
               </div>
 
@@ -1276,9 +1269,9 @@
               </div>
 
               <div class="faq-item">
-                <h3><button type="button" aria-controls="answer-6" aria-expanded="false" onclick="toggleFaq(this)">Can I accept payments?</button></h3>
+                <h3><button type="button" aria-controls="answer-6" aria-expanded="false" onclick="toggleFaq(this)">Who processes payments from guests?</button></h3>
                 <div id="answer-6" class="faq-answer hidden">
-                  <p class="text-sm text-body">There is support for online and cash payment workflows, but what works depends on the payment gateway you configure and the hardware you pair with it. Not every payment method works with every setup &mdash; check the Help Center for your configuration.</p>
+                  <p class="text-sm text-body">If you enable online payments, you connect your own merchant account with your own credentials. Your provider processes guest payments and pays you directly. Studio Photuna never receives, holds or distributes those funds and takes no commission. You can also accept cash with compatible equipment. Your Studio Photuna subscription pays for the software only.</p>
                 </div>
               </div>
 
@@ -1313,6 +1306,8 @@
           </div>
         </section>
         <script src="/studio.js" defer></script>
+        <script src="/paddle-sandbox.js" defer></script>
+        <script src="/paddle-live.js" defer></script>
 
     </main>
 
@@ -1418,7 +1413,7 @@
           <div class="bg-grey border border-line rounded-2xl p-3.5 sm:p-5">
             <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-title/10 text-title flex items-center justify-center font-black text-xs sm:text-sm mb-2 sm:mb-3">6</span>
             <h3 class="text-sm sm:text-base font-bold text-title mb-1">Run events</h3>
-            <p class="text-[11px] sm:text-sm text-body leading-snug">Full features unlocked for 14 days; exports carry a watermark until you upgrade.</p>
+            <p class="text-[11px] sm:text-sm text-body leading-snug">Try up to 3 events in 14 days. Prints and downloads carry a watermark until you upgrade.</p>
           </div>
         </div>
 
@@ -1539,55 +1534,6 @@
       </div>
     </dialog>
 
-    <!-- Manual GCash QR Payment Modal (bridge solution until PayMongo/Stripe go live) -->
-    <div class="modal-backdrop fixed inset-0 bg-[#111827]/50 backdrop-blur-md z-50 hidden place-items-center p-4" id="gcashModal" aria-hidden="true">
-      <div class="w-full max-w-2xl bg-white border border-line rounded-3xl shadow-luxe overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="gcashTitle">
-        <!-- Header -->
-        <div class="flex items-center justify-between px-8 py-5 border-b border-line">
-          <img class="studio-photo" src="/studio-terminal.webp" width="640" height="640" alt="" loading="lazy">
-          <div>
-            <h2 id="gcashTitle" class="text-xl font-black text-title">Pay via GCash</h2>
-            <p class="text-xs text-muted mt-0.5">We'll verify and activate your plan manually — usually within a day.</p>
-          </div>
-          <button class="w-9 h-9 border border-line rounded-full flex items-center justify-center hover:bg-grey text-lg" type="button" aria-label="Close" onclick="closeGcashModal()">&times;</button>
-        </div>
-
-        <!-- 2-column body -->
-        <div class="grid grid-cols-1 sm:grid-cols-2">
-          <!-- Left: QR + plan info -->
-          <div class="flex flex-col items-center justify-center gap-4 p-8 bg-grey border-r border-line">
-            <div class="rounded-2xl border border-line p-3 bg-white shadow-sm">
-              <img src="/gcash-qr.webp" width="1922" height="1900" loading="lazy" alt="GCash QR" class="w-44 h-44 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/300x300/f4f5f8/5f6678?text=gcash-qr.png'" />
-            </div>
-
-            <div class="flex gap-2 bg-white p-1 rounded-full border border-line">
-              <button type="button" data-gcash-billing="monthly" class="gcash-billing-toggle px-4 py-1.5 rounded-full text-xs font-black transition-colors" onclick="setGcashModalBilling('monthly')">Monthly</button>
-              <button type="button" data-gcash-billing="yearly" class="gcash-billing-toggle px-4 py-1.5 rounded-full text-xs font-black transition-colors" onclick="setGcashModalBilling('yearly')">Yearly</button>
-            </div>
-
-            <div class="text-center space-y-1">
-              <p class="text-lg font-black text-title" id="gcashAmountDue">₱0.00</p>
-              <p class="text-[11px] text-muted leading-snug">Scan QR in GCash app, send the exact amount, then fill the form.</p>
-            </div>
-          </div>
-
-          <!-- Right: proof form -->
-          <form class="flex flex-col gap-4 p-8" id="gcashProofForm">
-            <p class="text-xs font-extrabold text-title uppercase tracking-wider">Payment Details</p>
-            <label for="gcashSenderName">GCash account name</label>
-            <input id="gcashSenderName" type="text" placeholder="GCash account name" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required />
-            <label for="gcashReferenceNumber">Reference number</label>
-            <input id="gcashReferenceNumber" type="text" placeholder="Reference number (13 characters)" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required minlength="6" />
-            <div>
-              <label for="gcashScreenshot" class="block text-xs font-bold text-title mb-2">Receipt screenshot <span class="text-red-500">*</span></label>
-              <input id="gcashScreenshot" type="file" accept="image/png,image/jpeg,image/webp" class="w-full border border-line rounded-xl px-4 py-3 text-sm" required />
-            </div>
-            <button class="btn-animation w-full bg-purple hover:bg-purple-dark text-white font-extrabold py-3 rounded-full text-sm uppercase shadow-sm" type="submit" id="gcashSubmitBtn">Submit Proof</button>
-            <p class="text-center text-xs font-bold" id="gcashMessage"></p>
-          </form>
-        </div>
-      </div>
-    </div>
 
     <!-- Cookie Consent Banner -->
     <div id="cookieConsentBanner" class="fixed bottom-0 left-0 right-0 z-40 hidden">

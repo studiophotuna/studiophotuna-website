@@ -1032,7 +1032,7 @@
     <main class="min-h-screen pt-20">
       <div class="policies">
         <header class="document-lead">
-          <div><h1>Refund &amp; Cancellation Policy</h1><p>Last Updated: June 27, 2026</p></div>
+          <div><h1>Refund &amp; Cancellation Policy</h1><p>Last Updated: December 21, 2026</p></div>
           <img class="studio-photo" src="/studio-refund.webp" width="640" height="640" alt="">
         </header>
         <div class="reading-layout">
@@ -1065,7 +1065,8 @@
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">2</span>
               Software Subscriptions
             </h2>
-            <p>The following refund terms apply to Studio Photuna software subscription plans:</p>
+            <p>These terms apply to software subscriptions. Cancelling stops future renewals. Manual GCash transfers do not renew automatically. The terms below are subject to mandatory consumer rights and any more favorable refund rights offered by the merchant of record.</p>
+            <p>For software purchased through Paddle, the <a href="https://www.paddle.com/legal/refund-policy" class="text-purple font-bold hover:underline">Paddle refund policy</a> also applies. You can request help at <a href="https://paddle.net" class="text-purple font-bold hover:underline">paddle.net</a> or contact our support team.</p>
             <ul class="list-disc list-inside space-y-1 ml-2">
               <li><strong>Monthly Subscriptions:</strong> Monthly subscription fees are non-refundable once a billing cycle has begun. You may cancel your subscription at any time to prevent charges for the next billing cycle, but no partial refund will be issued for the current period.</li>
               <li><strong>Annual Subscriptions:</strong> If cancelled within the first 30 days, a pro-rata refund will be issued for unused full months remaining on the subscription. After the initial 30-day period, annual subscriptions are non-refundable for the remainder of the term.</li>
@@ -1078,12 +1079,13 @@
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">3</span>
               Event Booking Deposits
             </h2>
-            <p>A <strong>50% deposit</strong> of the total event service fee is required to confirm and reserve your event date. The following cancellation and rescheduling terms apply:</p>
+            <p>Sections 3 and 4 apply only to separately booked on-site services. These bookings are outside Paddle checkout and do not affect software subscriptions. A <strong>50% deposit</strong> of the total event service fee is required to confirm and reserve your event date. The following cancellation and rescheduling terms apply:</p>
             <ul class="list-disc list-inside space-y-1 ml-2">
               <li><strong>30+ days before event:</strong> Full refund of the deposit.</li>
               <li><strong>8–29 days before event:</strong> 50% of the deposit is refunded.</li>
               <li><strong>Within 7 days of event:</strong> The 50% deposit is non-refundable.</li>
               <li><strong>Rescheduling:</strong> Free of charge if requested 14 or more days before the event, subject to availability. Rescheduling requests made less than 14 days before the event will be handled on a case-by-case basis.</li>
+              <li>Pay the remaining balance at least three business days before the event. Late payment may result in cancellation.</li>
             </ul>
           </div>
 
@@ -1113,7 +1115,7 @@
               <span class="w-6 h-6 rounded-full bg-purple/10 text-purple flex items-center justify-center text-xs">6</span>
               Processing Timeline
             </h2>
-            <p>All refund requests will be <strong>acknowledged within 3 business days</strong> of receipt. Approved refunds will be processed within <strong>14 business days</strong> and returned via the original payment method (GCash). You will receive a confirmation email once the refund has been issued.</p>
+            <p>All refund requests will be <strong>acknowledged within 3 business days</strong> of receipt. Approved refunds will be processed within <strong>14 business days</strong> and returned via the original payment method. For purchases handled by a merchant of record, its processing timelines apply. You will receive a confirmation email once the refund has been issued.</p>
           </div>
 
           <div class="space-y-4">
@@ -1242,7 +1244,7 @@
           <div class="bg-grey border border-line rounded-2xl p-3.5 sm:p-5">
             <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-title/10 text-title flex items-center justify-center font-black text-xs sm:text-sm mb-2 sm:mb-3">6</span>
             <h3 class="text-sm sm:text-base font-bold text-title mb-1">Run events</h3>
-            <p class="text-[11px] sm:text-sm text-body leading-snug">Full features unlocked for 14 days; exports carry a watermark until you upgrade.</p>
+            <p class="text-[11px] sm:text-sm text-body leading-snug">Try up to 3 events in 14 days. Prints and downloads carry a watermark until you upgrade.</p>
           </div>
         </div>
 
@@ -1363,55 +1365,6 @@
       </div>
     </dialog>
 
-    <!-- Manual GCash QR Payment Modal (bridge solution until PayMongo/Stripe go live) -->
-    <div class="modal-backdrop fixed inset-0 bg-[#111827]/50 backdrop-blur-md z-50 hidden place-items-center p-4" id="gcashModal" aria-hidden="true">
-      <div class="w-full max-w-2xl bg-white border border-line rounded-3xl shadow-luxe overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="gcashTitle">
-        <!-- Header -->
-        <div class="flex items-center justify-between px-8 py-5 border-b border-line">
-          <img class="studio-photo" src="/studio-terminal.webp" width="640" height="640" alt="" loading="lazy">
-          <div>
-            <h2 id="gcashTitle" class="text-xl font-black text-title">Pay via GCash</h2>
-            <p class="text-xs text-muted mt-0.5">We'll verify and activate your plan manually — usually within a day.</p>
-          </div>
-          <button class="w-9 h-9 border border-line rounded-full flex items-center justify-center hover:bg-grey text-lg" type="button" aria-label="Close" onclick="closeGcashModal()">&times;</button>
-        </div>
-
-        <!-- 2-column body -->
-        <div class="grid grid-cols-1 sm:grid-cols-2">
-          <!-- Left: QR + plan info -->
-          <div class="flex flex-col items-center justify-center gap-4 p-8 bg-grey border-r border-line">
-            <div class="rounded-2xl border border-line p-3 bg-white shadow-sm">
-              <img src="/gcash-qr.webp" width="1922" height="1900" loading="lazy" alt="GCash QR" class="w-44 h-44 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/300x300/f4f5f8/5f6678?text=gcash-qr.png'" />
-            </div>
-
-            <div class="flex gap-2 bg-white p-1 rounded-full border border-line">
-              <button type="button" data-gcash-billing="monthly" class="gcash-billing-toggle px-4 py-1.5 rounded-full text-xs font-black transition-colors" onclick="setGcashModalBilling('monthly')">Monthly</button>
-              <button type="button" data-gcash-billing="yearly" class="gcash-billing-toggle px-4 py-1.5 rounded-full text-xs font-black transition-colors" onclick="setGcashModalBilling('yearly')">Yearly</button>
-            </div>
-
-            <div class="text-center space-y-1">
-              <p class="text-lg font-black text-title" id="gcashAmountDue">₱0.00</p>
-              <p class="text-[11px] text-muted leading-snug">Scan QR in GCash app, send the exact amount, then fill the form.</p>
-            </div>
-          </div>
-
-          <!-- Right: proof form -->
-          <form class="flex flex-col gap-4 p-8" id="gcashProofForm">
-            <p class="text-xs font-extrabold text-title uppercase tracking-wider">Payment Details</p>
-            <label for="gcashSenderName">GCash account name</label>
-            <input id="gcashSenderName" type="text" placeholder="GCash account name" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required />
-            <label for="gcashReferenceNumber">Reference number</label>
-            <input id="gcashReferenceNumber" type="text" placeholder="Reference number (13 characters)" class="w-full border border-line rounded-xl px-4 py-3 text-sm focus:border-purple outline-none" required minlength="6" />
-            <div>
-              <label for="gcashScreenshot" class="block text-xs font-bold text-title mb-2">Receipt screenshot <span class="text-red-500">*</span></label>
-              <input id="gcashScreenshot" type="file" accept="image/png,image/jpeg,image/webp" class="w-full border border-line rounded-xl px-4 py-3 text-sm" required />
-            </div>
-            <button class="btn-animation w-full bg-purple hover:bg-purple-dark text-white font-extrabold py-3 rounded-full text-sm uppercase shadow-sm" type="submit" id="gcashSubmitBtn">Submit Proof</button>
-            <p class="text-center text-xs font-bold" id="gcashMessage"></p>
-          </form>
-        </div>
-      </div>
-    </div>
 
     <!-- Cookie Consent Banner -->
     <div id="cookieConsentBanner" class="fixed bottom-0 left-0 right-0 z-40 hidden">
