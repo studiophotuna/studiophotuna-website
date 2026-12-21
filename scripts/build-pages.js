@@ -22,7 +22,11 @@ const head = read("partials/head.html");
 const header = read("partials/header.html");
 const mobileMenu = read("partials/mobile-menu.html");
 const footer = read("partials/footer.html");
-const modals = read("partials/modals.html");
+// Keep local subscription controls in source for a deliberate fallback release.
+const includeBackupCheckout = false;
+const checkoutMarkup = html => includeBackupCheckout ? html :
+  html.replace(/<!-- backup-only:start -->[\s\S]*?<!-- backup-only:end -->/g, "");
+const modals = checkoutMarkup(read("partials/modals.html"));
 const scriptsFooter = read("partials/scripts-footer.html");
 
 // viewId matches the existing navigateTo()/ROUTE_MAP keys in app.js, and
@@ -45,9 +49,9 @@ const PAGES = [
       url: SITE_URL,
       offers: {
         "@type": "AggregateOffer",
-        priceCurrency: "PHP",
-        lowPrice: "1800",
-        highPrice: "11400",
+        priceCurrency: "USD",
+        lowPrice: "30",
+        highPrice: "190",
         offerCount: "2",
       },
       publisher: {
@@ -248,7 +252,7 @@ function routePathFor(outputFile) {
 }
 
 function buildPage(page) {
-  const content = read(page.contentFile);
+  const content = checkoutMarkup(read(page.contentFile));
   const routePath = routePathFor(page.outputFile);
   const canonicalUrl = `${SITE_URL}${routePath}`;
 

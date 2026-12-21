@@ -1,7 +1,7 @@
 // Explicit admin-only test mode. Never replace the normal plan CTA or gateway.
 (() => {
   if (new URLSearchParams(location.search).get("paddle") !== "sandbox") return;
-  const cta = document.getElementById("proPlanCta");
+  const cta = document.getElementById("paddleLiveCta");
   if (!cta) return;
   const test = document.createElement("button");
   test.type = "button";

@@ -80,7 +80,7 @@ const CURRENT_VIEW = document.body.dataset.view || 'home';
 let authMode = "login";
 let currentProfile = null;
 let currentLicense = null;
-let selectedBilling = "yearly";
+let selectedBilling = new URLSearchParams(location.search).get("billing") === "monthly" ? "monthly" : "yearly";
 let visibleBookingMonth = new Date();
 let unavailableBookingDates = new Set();
 let selectedBookingDate = "";
@@ -234,17 +234,17 @@ const DEMO_BOOKING_URL = "";
 const billingPlans = {
   monthly: {
     badge: "Flexible",
-    price: "₱1,800<small class='text-base font-semibold text-white/60'>/mo</small>",
+    price: "US$30<small class='text-base font-semibold text-white/60'>/mo</small>",
     anchor: "",
-    note: "₱1,800 billed monthly or US$30/month with Paddle. Paddle renews automatically until canceled.",
+    note: "US$30 billed monthly. Paddle renews automatically until canceled.",
     details: ["20 events per month", "30 custom templates", "Use on up to 3 booth devices", "No watermark on prints or downloads", "Galleries kept for 6 months", "Standard support"],
     cta: "Pay in PHP",
   },
   yearly: {
     badge: "Best Value",
-    price: "₱950<small class='text-base font-semibold text-white/60'>/mo</small>",
-    anchor: "₱1,800",
-    note: "₱11,400 billed yearly or US$190/year with Paddle. Paddle renews automatically until canceled.",
+    price: "US$15.83<small class='text-base font-semibold text-white/60'>/mo</small>",
+    anchor: "US$30",
+    note: "US$190 billed yearly. Paddle renews automatically until canceled.",
     details: ["50 events per year", "100 custom templates", "Use on up to 5 booth devices", "No watermark on prints or downloads", "Galleries kept for 12 months", "Priority support"],
     cta: "Pay in PHP",
   }
@@ -1150,7 +1150,7 @@ function renderRenewalBanner(license) {
   if (license.state === "pending_verification") {
     banner.className = "flex flex-col sm:flex-row items-center justify-between gap-4 bg-blue-50 border border-blue-300 rounded-2xl p-5";
     title.className = "text-sm font-bold text-blue-900"; title.textContent = "Payment under review";
-    subtitle.textContent = "We received your GCash payment proof and are verifying it — this usually takes under a day."; btn.classList.add("hidden"); return;
+    subtitle.textContent = "We received your payment proof and are verifying it — this usually takes under a day."; btn.classList.add("hidden"); return;
   }
   const periodEnd = license.current_period_end ? new Date(license.current_period_end) : null;
   const now = new Date();
@@ -1176,7 +1176,7 @@ function renderRenewalBanner(license) {
     banner.className = "flex flex-col sm:flex-row items-center justify-between gap-4 bg-yellow-50 border border-yellow-300 rounded-2xl p-5";
     title.className = "text-sm font-bold text-yellow-900";
     title.textContent = `Plan expires ${daysLeft === 0 ? "today" : `in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`}`;
-    subtitle.textContent = `Valid through ${formattedDate}. Renew now to keep access without interruption.`; btn.classList.remove("hidden");
+    subtitle.textContent = `Valid through ${formattedDate}. You can subscribe through Paddle after expiry.`; btn.classList.remove("hidden");
   } else {
     banner.className = "flex flex-col sm:flex-row items-center justify-between gap-4 bg-red-50 border border-red-300 rounded-2xl p-5";
     title.className = "text-sm font-bold text-red-900"; title.textContent = "Plan expired";
@@ -4027,7 +4027,7 @@ if (refreshBookings) {
 }
 
 document.getElementById("loginOpen").onclick = () => openAuthModal();
-document.getElementById("gcashProofForm").onsubmit = handleGcashProofSubmit;
+document.getElementById("gcashProofForm")?.addEventListener("submit", handleGcashProofSubmit);
 const publicReviewForm = document.getElementById("publicReviewForm");
 if (publicReviewForm) publicReviewForm.onsubmit = handleReviewSubmit;
 

@@ -114,14 +114,14 @@
             <p class="text-[11px] text-muted">To rename a device or release its seat, open the app and go to Account Center → Devices.</p>
           </div>
 
-          <!-- Renewal banner: no auto-renew (no webhook), so we prompt manually -->
+          <!-- Subscription status and renewal options -->
           <div class="hidden flex-col sm:flex-row items-center justify-between gap-4 border rounded-2xl p-5" id="renewalBanner">
             <div class="text-center sm:text-left">
               <p class="text-sm font-bold" id="renewalBannerTitle">Plan status</p>
               <p class="text-xs text-body" id="renewalBannerSubtitle"></p>
             </div>
-            <button onclick="handleSubscribePlan('renewalBannerBtn')" id="renewalBannerBtn" class="btn-animation shrink-0 bg-purple hover:bg-purple-dark text-white px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider">
-              Renew Now
+            <button onclick="location.assign('/?billing=' + (currentLicense?.plan === 'pro_monthly' ? 'monthly' : 'yearly') + '#pricing')" id="renewalBannerBtn" class="btn-animation shrink-0 bg-purple hover:bg-purple-dark text-white px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider">
+              View Paddle plans
             </button>
           </div>
 
