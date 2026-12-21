@@ -236,17 +236,17 @@ const billingPlans = {
     badge: "Flexible",
     price: "₱1,800<small class='text-base font-semibold text-white/60'>/mo</small>",
     anchor: "",
-    note: "₱1,800 billed monthly. International checkout coming soon at US$30/month.",
+    note: "₱1,800 billed monthly or US$30/month with Paddle. Paddle renews automatically until canceled.",
     details: ["20 events per month", "30 custom templates", "Use on up to 3 booth devices", "No watermark on prints or downloads", "Galleries kept for 6 months", "Standard support"],
-    cta: "Choose Monthly",
+    cta: "Pay in PHP",
   },
   yearly: {
     badge: "Best Value",
     price: "₱950<small class='text-base font-semibold text-white/60'>/mo</small>",
     anchor: "₱1,800",
-    note: "₱11,400 billed yearly. International checkout coming soon at US$190/year.",
+    note: "₱11,400 billed yearly or US$190/year with Paddle. Paddle renews automatically until canceled.",
     details: ["50 events per year", "100 custom templates", "Use on up to 5 booth devices", "No watermark on prints or downloads", "Galleries kept for 12 months", "Priority support"],
-    cta: "Choose Yearly",
+    cta: "Pay in PHP",
   }
 };
 
@@ -602,6 +602,8 @@ function populateAccountPage(user) {
   if (!user) { signedOutPanel.classList.remove('hidden'); accountPanel.classList.add('hidden'); return; }
   signedOutPanel.classList.add('hidden'); accountPanel.classList.remove('hidden');
   const profile = currentProfile, license = currentLicense;
+  const paddlePortal = document.getElementById("paddlePortal");
+  if (paddlePortal) paddlePortal.hidden = license?.payment_provider !== "paddle";
   document.getElementById("profileName").textContent = profile?.full_name || user.email;
   document.getElementById("profileMeta").textContent = user.email;
   renderAvatar(document.getElementById("avatarPreview"), profile?.avatar_url, profile?.full_name, user.email);
@@ -906,6 +908,7 @@ async function renderBillingHistory(user) {
     const { data, error } = await supabaseClient
       .from("subscription_payments")
       .select("receipt_number, provider, method, description, amount_centavos, currency, paid_at, period_start, period_end, reference")
+      .eq("user_id", user.id)
       .not("applied_at", "is", null)
       .order("paid_at", { ascending: false });
     if (error) throw error;
@@ -1154,6 +1157,13 @@ function renderRenewalBanner(license) {
   const daysLeft = periodEnd ? Math.ceil((periodEnd - now) / (1000 * 60 * 60 * 24)) : null;
   const formattedDate = periodEnd ? periodEnd.toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" }) : null;
   banner.classList.remove("hidden"); banner.classList.add("flex");
+  if (license.payment_provider === "paddle" && license.state === "active" && daysLeft !== null && daysLeft >= 0) {
+    banner.className = "flex flex-col sm:flex-row items-center justify-between gap-4 bg-grey border border-line rounded-2xl p-5";
+    title.textContent = "Paddle subscription";
+    subtitle.textContent = license.auto_renews ? "Renews on " + formattedDate + "." : "Access paid through " + formattedDate + ".";
+    btn.classList.add("hidden");
+    return;
+  }
   if (license.state === "active" && daysLeft !== null && daysLeft > 7) {
     banner.className = "flex flex-col sm:flex-row items-center justify-between gap-4 bg-grey border border-line rounded-2xl p-5";
     title.className = "text-sm font-bold text-title"; title.textContent = "Plan active";
@@ -1201,6 +1211,14 @@ function setBillingPlan(plan) {
     button.classList.toggle("active", isActive); button.classList.toggle("bg-white", isActive); button.classList.toggle("text-title", isActive);
     if (isActive) { button.classList.add("shadow-sm"); } else { button.classList.remove("shadow-sm"); }
   });
+  const usd = document.getElementById("paddleLiveCta");
+  if (usd) {
+    usd.textContent = selectedBilling === "yearly" ? "Pay US$190/year with Paddle" : "Pay US$30/month with Paddle";
+    usd.disabled = currentLicense?.state === "pending_verification" ||
+      (currentLicense?.state === "active" && !["free","trial"].includes(currentLicense.plan) &&
+      (!currentLicense.current_period_end || Date.parse(currentLicense.current_period_end)>Date.now()));
+    usd.title = usd.disabled ? "Check your current subscription or payment in My account." : "";
+  }
   if (proPlanBadge) proPlanBadge.textContent = selected.badge;
   if (proPlanPrice) proPlanPrice.innerHTML = selected.price;
   if (proPlanNote) proPlanNote.textContent = selected.note;
@@ -1403,6 +1421,7 @@ async function handleSubscribePlan(triggerId) {
 
 function getSubscriptionBlocker(license, requestedBilling) {
   if (!license) return null;
+  if (license.payment_provider === "paddle" && license.state === "active" && license.auto_renews && Date.parse(license.current_period_end)>Date.now()) return {type:"block",title:"Paddle subscription active",message:"Manage automatic renewal in My account before paying again."};
   if (license.state === "pending_verification") { return { type: "block", title: "Payment Already Under Review", message: "Your last GCash payment proof is still being verified. Please wait for confirmation before submitting another payment, or contact support if it's been more than a day." }; }
   if (license.state === "active" && license.current_period_end) {
     const daysLeft = Math.ceil((new Date(license.current_period_end) - new Date()) / (1000 * 60 * 60 * 24));

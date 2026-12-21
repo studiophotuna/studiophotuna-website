@@ -170,8 +170,10 @@
                   <span id="proPlanPrice">₱950<small>/mo</small></span>
                   <s id="proPlanAnchor">₱1,800</s>
                 </div>
-                <p class="plan-note" id="proPlanNote">₱11,400 billed yearly. International checkout coming soon at US$190/year.</p>
-                <button class="plan-action" id="proPlanCta" onclick="handleSubscribePlan('proPlanCta')">Choose Yearly</button>
+                <p class="plan-note" id="proPlanNote">₱11,400 billed yearly or US$190/year with Paddle. Paddle renews automatically until canceled.</p>
+                <button class="plan-action" id="proPlanCta" onclick="handleSubscribePlan('proPlanCta')">Pay in PHP</button>
+                <button type="button" id="paddleLiveCta" class="plan-action" style="margin-top:-.75rem" hidden>Pay US$190/year with Paddle</button>
+                <p class="plan-note" role="status" hidden id="paddleLiveStatus"></p>
                 <ul class="space-y-1.5 sm:space-y-2.5 pt-2 sm:pt-3 text-sm font-medium text-white/90" id="proPlanDetails">
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>50 events per year</span></li>
                     <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-300 mt-0.5"></i><span>100 custom templates</span></li>
@@ -186,7 +188,7 @@
                 </div>
                 <div class="plan-extras">
                   <span>Secure checkout · Cancel any time</span>
-                  <button aria-expanded="false" aria-controls="discountCodeWrap" onclick="this.setAttribute('aria-expanded', !document.getElementById('discountCodeWrap').classList.toggle('hidden'))">Have a discount code?</button>
+                  <button aria-expanded="false" aria-controls="discountCodeWrap" onclick="this.setAttribute('aria-expanded', !document.getElementById('discountCodeWrap').classList.toggle('hidden'))">Have a PHP discount code?</button>
                 </div>
                 <div id="discountCodeWrap" class="hidden">
                   <div class="flex gap-2">
@@ -281,3 +283,4 @@
         </section>
         <script src="/studio.js" defer></script>
         <script src="/paddle-sandbox.js" defer></script>
+        <script src="/paddle-live.js" defer></script>
