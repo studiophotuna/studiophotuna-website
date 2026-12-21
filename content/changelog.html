@@ -7,6 +7,28 @@
   <img class="guide-photo" src="/studio-release-notes.webp" width="460" height="460" alt="">
 </header><p role="status" id="matches"></p>
 <div class="releases">
+<article id="v0-4-23">
+  <header><a href="#v0-4-23">v0.4.23</a><time>December 21, 2026</time></header>
+  <div><h2>Booth Payments You Can Trust</h2>
+
+<p class="text-sm text-body -mt-2">Each event's currency now lives with its prices, the app checks it against your payment gateway, and a booth set up wrong stops instead of letting guests through without paying.</p>
+<div class="space-y-3">
+<h3 class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-green-700"><i class="fa-solid fa-sparkles"></i> Improved</h3>
+<ul class="space-y-2 text-sm text-body">
+<li class="flex items-start gap-2"><span><strong>Currency in Session &rarr; Pricing.</strong> Choose an event's currency right above its prices, instead of in Booth setup. While a gateway is selected, only the currencies it can take are offered.</span></li>
+<li class="flex items-start gap-2"><span><strong>Clear errors for a mismatch.</strong> If your gateway can't take an event's currency, the Payments page and the event's pricing say so and name the gateways that can, and the booth won't start until it's fixed.</span></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h3 class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-red-600"><i class="fa-solid fa-bug"></i> Fixed</h3>
+<ul class="space-y-2 text-sm text-body">
+<li class="flex items-start gap-2"><span><strong>Sessions given away without payment.</strong> A booth using PayPal, Stripe or Xendit with cash turned off could skip the payment step entirely. The selected gateway now always counts.</span></li>
+<li class="flex items-start gap-2"><span><strong>Payment skipped on a currency mismatch.</strong> If a guest reaches payment and the gateway can't take the currency, the booth now asks them to find staff instead of continuing for free. Extra copies aren't printed free either.</span></li>
+<li class="flex items-start gap-2"><span><strong>Gateway currency rules disagreed</strong> between the dashboard and the booth screens. They now share one list.</span></li>
+</ul>
+</div>
+</div>
+</article>
 <article id="v0-4-22">
   <header><a href="#v0-4-22">v0.4.22</a><time>December 21, 2026</time></header>
   <div><h2>Subscribe Through Paddle</h2>
