@@ -236,16 +236,16 @@ const billingPlans = {
     badge: "Flexible",
     price: "₱1,800<small class='text-base font-semibold text-white/60'>/mo</small>",
     anchor: "",
-    note: "Billed monthly. Cancel any time.",
-    details: ["20 events per billing cycle", "30 custom templates", "Use on up to 3 booth devices", "No watermark on prints or downloads", "Galleries kept for 6 months", "Standard support"],
+    note: "₱1,800 billed monthly. International checkout coming soon at US$30/month.",
+    details: ["20 events per month", "30 custom templates", "Use on up to 3 booth devices", "No watermark on prints or downloads", "Galleries kept for 6 months", "Standard support"],
     cta: "Choose Monthly",
   },
   yearly: {
     badge: "Best Value",
     price: "₱950<small class='text-base font-semibold text-white/60'>/mo</small>",
     anchor: "₱1,800",
-    note: "₱11,400 billed yearly — ₱10,200 less than paying month to month.",
-    details: ["50 events per billing cycle", "100 custom templates", "Use on up to 5 booth devices", "No watermark on prints or downloads", "Galleries kept for 12 months", "Priority support"],
+    note: "₱11,400 billed yearly. International checkout coming soon at US$190/year.",
+    details: ["50 events per year", "100 custom templates", "Use on up to 5 booth devices", "No watermark on prints or downloads", "Galleries kept for 12 months", "Priority support"],
     cta: "Choose Yearly",
   }
 };
