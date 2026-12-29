@@ -38,6 +38,9 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/live-demo", "destination": "/live-demo/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/booknow", "destination": "/book-event.html" }
   ]
