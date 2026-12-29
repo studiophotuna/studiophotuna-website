@@ -1,15 +1,37 @@
 {
   "files": {
     "main.css": "./static/css/main.4f5739e6.css",
-    "main.js": "./static/js/main.819a634e.js",
+    "main.js": "./static/js/main.c8dbc023.js",
     "static/js/754.83b75d2d.chunk.js": "./static/js/754.83b75d2d.chunk.js",
     "static/js/789.30ecf8dc.chunk.js": "./static/js/789.30ecf8dc.chunk.js",
+    "static/media/61-Garden.png": "./static/media/61-Garden.144097f7fdc3c7631960.png",
+    "static/media/67-Holiday.png": "./static/media/67-Holiday.f4fb95b2f007e41a9fee.png",
+    "static/media/57-Merlot.png": "./static/media/57-Merlot.e19186d7a0bfbaca59b2.png",
+    "static/media/59-Midnight.png": "./static/media/59-Midnight.d13c9c95cded2c1a164c.png",
+    "static/media/62-Palms.png": "./static/media/62-Palms.23a158d7005428a7ebb9.png",
+    "static/media/52-Vows.png": "./static/media/52-Vows.99639d79598224a7015f.png",
+    "static/media/54-Clementine.png": "./static/media/54-Clementine.e733aaa46991f311b16f.png",
+    "static/media/55-Purr.png": "./static/media/55-Purr.023492c600884b01cfaf.png",
+    "static/media/71-Ocean.png": "./static/media/71-Ocean.8334d0cdf7c9e42484e9.png",
+    "static/media/welcome-paper.jpg": "./static/media/welcome-paper.27568a5271cc1aadf8e4.jpg",
+    "static/media/58-Candy.png": "./static/media/58-Candy.7c29f2a955656bc3fd80.png",
+    "static/media/70-Elegance.png": "./static/media/70-Elegance.c23342f918328cca35e7.png",
+    "static/media/63-Vinyl.png": "./static/media/63-Vinyl.29eaafc6a7e38ecf7668.png",
+    "static/media/64-Bow.png": "./static/media/64-Bow.ccf6453ad0657f9daeb9.png",
+    "static/media/69-Pop.png": "./static/media/69-Pop.8aa2cf47ad3f634a6c02.png",
+    "static/media/68-Cafe.png": "./static/media/68-Cafe.a3723806dd7b6301f965.png",
+    "static/media/60-Varsity.png": "./static/media/60-Varsity.c8f6bf0fb003894cce5b.png",
+    "static/media/66-Carnival.png": "./static/media/66-Carnival.66f10aac410c6da08545.png",
+    "static/media/53-Disco.png": "./static/media/53-Disco.a1fd0a6396601557d3ab.png",
+    "static/media/logo-dark.png": "./static/media/logo-dark.74b78a1a2588b79ba0b0.png",
     "static/media/hanken-grotesk-latin.woff2": "./static/media/hanken-grotesk-latin.5af017e4b1bfe8036a11.woff2",
+    "static/media/65-Slate.png": "./static/media/65-Slate.fd8131a843fcb1ec269b.png",
+    "static/media/56-Classic.png": "./static/media/56-Classic.d737617ff4065e237419.png",
     "static/media/hanken-grotesk-latin-ext.woff2": "./static/media/hanken-grotesk-latin-ext.7f6a75aed92c7c6d9a9b.woff2",
     "index.html": "./index.html"
   },
   "entrypoints": [
     "static/css/main.4f5739e6.css",
-    "static/js/main.819a634e.js"
+    "static/js/main.c8dbc023.js"
   ]
 }
