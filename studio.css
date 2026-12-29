@@ -501,3 +501,10 @@ body img.is-loading[src], #guestScreen.is-loading {
   #pricing [data-billing] { flex:auto; }
   #faqAccordion button { padding-block:1.15rem; }
 }
+
+/* Live demo: offered on computers and tablets; phones get a note instead. */
+.live-demo-phone { display: none; margin: 0; font-size: .94rem; color: var(--secondary); }
+@media (max-width: 599px) {
+  .live-demo-cta { display: none !important; }
+  .live-demo-phone { display: block; flex-basis: 100%; }
+}

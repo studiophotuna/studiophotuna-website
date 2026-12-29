@@ -1,0 +1,29 @@
+{
+  "short_name": "Photuna",
+  "name": "Photuna Booth",
+  "description": "Studio Photuna — Photo booth management for operators",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1e1b4b",
+  "background_color": "#0f172a"
+}

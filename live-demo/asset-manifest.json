@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "./static/css/main.4f5739e6.css",
+    "main.js": "./static/js/main.819a634e.js",
+    "static/js/754.83b75d2d.chunk.js": "./static/js/754.83b75d2d.chunk.js",
+    "static/js/789.30ecf8dc.chunk.js": "./static/js/789.30ecf8dc.chunk.js",
+    "static/media/hanken-grotesk-latin.woff2": "./static/media/hanken-grotesk-latin.5af017e4b1bfe8036a11.woff2",
+    "static/media/hanken-grotesk-latin-ext.woff2": "./static/media/hanken-grotesk-latin-ext.7f6a75aed92c7c6d9a9b.woff2",
+    "index.html": "./index.html"
+  },
+  "entrypoints": [
+    "static/css/main.4f5739e6.css",
+    "static/js/main.819a634e.js"
+  ]
+}
