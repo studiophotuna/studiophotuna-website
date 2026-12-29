@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.e061f4e9.css",
-    "main.js": "./static/js/main.453562fc.js",
+    "main.css": "./static/css/main.dd1292aa.css",
+    "main.js": "./static/js/main.faf3d077.js",
     "static/js/808.59feb6e2.chunk.js": "./static/js/808.59feb6e2.chunk.js",
     "static/js/229.6ffeb416.chunk.js": "./static/js/229.6ffeb416.chunk.js",
     "static/js/754.83b75d2d.chunk.js": "./static/js/754.83b75d2d.chunk.js",
@@ -24,10 +24,10 @@
     "static/media/64-Bow.png": "./static/media/64-Bow.ccf6453ad0657f9daeb9.png",
     "static/media/69-Pop.png": "./static/media/69-Pop.8aa2cf47ad3f634a6c02.png",
     "static/media/68-Cafe.png": "./static/media/68-Cafe.a3723806dd7b6301f965.png",
+    "static/media/logo-dark.png": "./static/media/logo-dark.e9b82295840560a15cf4.png",
     "static/media/60-Varsity.png": "./static/media/60-Varsity.c8f6bf0fb003894cce5b.png",
     "static/media/66-Carnival.png": "./static/media/66-Carnival.66f10aac410c6da08545.png",
     "static/media/53-Disco.png": "./static/media/53-Disco.a1fd0a6396601557d3ab.png",
-    "static/media/logo-dark.png": "./static/media/logo-dark.74b78a1a2588b79ba0b0.png",
     "static/media/hanken-grotesk-latin.woff2": "./static/media/hanken-grotesk-latin.5af017e4b1bfe8036a11.woff2",
     "static/media/65-Slate.png": "./static/media/65-Slate.fd8131a843fcb1ec269b.png",
     "static/media/56-Classic.png": "./static/media/56-Classic.d737617ff4065e237419.png",
@@ -35,7 +35,7 @@
     "index.html": "./index.html"
   },
   "entrypoints": [
-    "static/css/main.e061f4e9.css",
-    "static/js/main.453562fc.js"
+    "static/css/main.dd1292aa.css",
+    "static/js/main.faf3d077.js"
   ]
 }
