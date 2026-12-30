@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "./static/css/main.c9960e5e.css",
-    "main.js": "./static/js/main.3716cf1d.js",
+    "main.js": "./static/js/main.3a1f81be.js",
     "static/js/813.ebcb5214.chunk.js": "./static/js/813.ebcb5214.chunk.js",
     "static/js/808.59feb6e2.chunk.js": "./static/js/808.59feb6e2.chunk.js",
     "static/js/229.6ffeb416.chunk.js": "./static/js/229.6ffeb416.chunk.js",
@@ -41,8 +41,10 @@
     "static/media/edition-petal.png": "./static/media/edition-petal.5850348b123fbf9f011d.png",
     "static/media/maison-ecru.png": "./static/media/maison-ecru.595eb1a780c43b03b3ea.png",
     "static/media/edition-indigo.png": "./static/media/edition-indigo.74763a6f7ce787a9f6f2.png",
+    "static/media/atelier-studio-photuna-4x6-4-opal.png": "./static/media/atelier-studio-photuna-4x6-4-opal.b863bd428b2715f863f1.png",
     "static/media/edition-iris.png": "./static/media/edition-iris.c98f39fda446f48f67a3.png",
     "static/media/edition-calma.png": "./static/media/edition-calma.28bd2e5d034d73be77aa.png",
+    "static/media/atelier-studio-photuna-4x6-4-reverse.png": "./static/media/atelier-studio-photuna-4x6-4-reverse.0e32f6446dec0e1d29de.png",
     "static/media/edition-dahlia.png": "./static/media/edition-dahlia.758bf6a157360f0eb7a5.png",
     "static/media/edition-arancia.png": "./static/media/edition-arancia.a18458fcb1782d00630b.png",
     "static/media/edition-ginkgo.png": "./static/media/edition-ginkgo.f23b98658bcd0cb83b9c.png",
@@ -62,18 +64,26 @@
     "static/media/atelier-studio-photuna-4x6-4.png": "./static/media/atelier-studio-photuna-4x6-4.247b1ac7bbc3684b83d7.png",
     "static/media/atelier-valentine-6x2-3.png": "./static/media/atelier-valentine-6x2-3.efe7947620de9ed0e663.png",
     "static/media/atelier-studio-photuna-6x2-4.png": "./static/media/atelier-studio-photuna-6x2-4.c71e0cbf6fc65dd2c99d.png",
+    "static/media/atelier-studio-photuna-6x2-4-opal.png": "./static/media/atelier-studio-photuna-6x2-4-opal.171bb184e9cf5036bf5d.png",
+    "static/media/atelier-studio-photuna-6x2-3-opal.png": "./static/media/atelier-studio-photuna-6x2-3-opal.e4fb5119aebee585a9a5.png",
+    "static/media/atelier-studio-photuna-6x2-3-reverse.png": "./static/media/atelier-studio-photuna-6x2-3-reverse.1f8283a83e2e0ece9570.png",
     "static/media/atelier-halloween-6x2-4.png": "./static/media/atelier-halloween-6x2-4.6bb788e9e49cbf98308a.png",
     "static/media/atelier-christmas-6x2-3.png": "./static/media/atelier-christmas-6x2-3.f74d4405fd25ed77b1b6.png",
+    "static/media/atelier-studio-photuna-6x2-4-reverse.png": "./static/media/atelier-studio-photuna-6x2-4-reverse.c1cf4e20ea68e853808f.png",
     "static/media/atelier-valentine-2x6-4.png": "./static/media/atelier-valentine-2x6-4.cce4112a8eed427785aa.png",
+    "static/media/atelier-studio-photuna-2x6-4-opal.png": "./static/media/atelier-studio-photuna-2x6-4-opal.ad0d886ec8d32ebd742f.png",
     "static/media/atelier-studio-photuna-2x6-4.png": "./static/media/atelier-studio-photuna-2x6-4.d1f4ce78d0a47c2f8f8e.png",
     "static/media/atelier-christmas-2x6-4.png": "./static/media/atelier-christmas-2x6-4.e0411b23e013037751bb.png",
     "static/media/atelier-halloween-6x2-3.png": "./static/media/atelier-halloween-6x2-3.5c0ca5683079ea838370.png",
     "static/media/atelier-valentine-2x6-3.png": "./static/media/atelier-valentine-2x6-3.65df95a12a58e70ab710.png",
+    "static/media/atelier-studio-photuna-2x6-3-opal.png": "./static/media/atelier-studio-photuna-2x6-3-opal.17a29b2a9d27acfe8ca2.png",
     "static/media/welcome-paper.jpg": "./static/media/welcome-paper.27568a5271cc1aadf8e4.jpg",
+    "static/media/atelier-studio-photuna-2x6-3-reverse.png": "./static/media/atelier-studio-photuna-2x6-3-reverse.412d438c43b71a26460d.png",
     "static/media/atelier-halloween-2x6-4.png": "./static/media/atelier-halloween-2x6-4.e2bb4a0f255b1e2c74a1.png",
     "static/media/atelier-studio-photuna-2x6-3.png": "./static/media/atelier-studio-photuna-2x6-3.02f76c978972367204ad.png",
     "static/media/atelier-christmas-2x6-3.png": "./static/media/atelier-christmas-2x6-3.43958940d755267cca33.png",
     "static/media/atelier-halloween-2x6-3.png": "./static/media/atelier-halloween-2x6-3.aa63a6aa065a2441a881.png",
+    "static/media/atelier-studio-photuna-2x6-4-reverse.png": "./static/media/atelier-studio-photuna-2x6-4-reverse.bae9546aabb2fb81dfb8.png",
     "static/media/logo-dark.png": "./static/media/logo-dark.e9b82295840560a15cf4.png",
     "static/media/hanken-grotesk-latin.woff2": "./static/media/hanken-grotesk-latin.5af017e4b1bfe8036a11.woff2",
     "static/media/hanken-grotesk-latin-ext.woff2": "./static/media/hanken-grotesk-latin-ext.7f6a75aed92c7c6d9a9b.woff2",
@@ -81,6 +91,6 @@
   },
   "entrypoints": [
     "static/css/main.c9960e5e.css",
-    "static/js/main.3716cf1d.js"
+    "static/js/main.3a1f81be.js"
   ]
 }
