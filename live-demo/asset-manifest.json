@@ -1,13 +1,16 @@
 {
   "files": {
     "main.css": "./static/css/main.d9cbc15c.css",
-    "main.js": "./static/js/main.cf8560c8.js",
+    "main.js": "./static/js/main.4d46ff68.js",
+    "static/js/813.ebcb5214.chunk.js": "./static/js/813.ebcb5214.chunk.js",
     "static/js/808.59feb6e2.chunk.js": "./static/js/808.59feb6e2.chunk.js",
     "static/js/229.6ffeb416.chunk.js": "./static/js/229.6ffeb416.chunk.js",
     "static/js/754.83b75d2d.chunk.js": "./static/js/754.83b75d2d.chunk.js",
     "static/js/789.30ecf8dc.chunk.js": "./static/js/789.30ecf8dc.chunk.js",
+    "static/js/731.bc634ada.chunk.js": "./static/js/731.bc634ada.chunk.js",
     "static/js/970.7814d97f.chunk.js": "./static/js/970.7814d97f.chunk.js",
     "static/js/127.14fcb48f.chunk.js": "./static/js/127.14fcb48f.chunk.js",
+    "static/js/854.da57ac9a.chunk.js": "./static/js/854.da57ac9a.chunk.js",
     "static/media/61-Garden.png": "./static/media/61-Garden.144097f7fdc3c7631960.png",
     "static/media/67-Holiday.png": "./static/media/67-Holiday.f4fb95b2f007e41a9fee.png",
     "static/media/57-Merlot.png": "./static/media/57-Merlot.e19186d7a0bfbaca59b2.png",
@@ -36,6 +39,6 @@
   },
   "entrypoints": [
     "static/css/main.d9cbc15c.css",
-    "static/js/main.cf8560c8.js"
+    "static/js/main.4d46ff68.js"
   ]
 }
