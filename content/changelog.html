@@ -7,6 +7,29 @@
   <img class="guide-photo" src="/studio-release-notes.webp" width="460" height="460" alt="">
 </header><p role="status" id="matches"></p>
 <div class="releases">
+<article id="v0-4-31">
+  <header><a href="#v0-4-31">v0.4.31</a><time>December 30, 2026</time></header>
+  <div><h2>Integrations, cash acceptors and prints left</h2>
+
+<p class="text-sm text-body -mt-2">Connect the booth to lights and other devices, take cash through a coin or bill acceptor, and see how many prints are left.</p>
+<div class="space-y-3">
+<h3 class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-green-700"><i class="fa-solid fa-sparkles"></i> New</h3>
+<ul class="space-y-2 text-sm text-body">
+<li class="flex items-start gap-2"><span><strong>Booth webhooks.</strong> In Booth setup › Integrations, choose moments in a session (start, countdown, each photo, printing, finish, idle and more) and the booth calls an address on your network, so a Raspberry Pi, Home Assistant or a smart plug can switch lights on and off. Use an address per moment, or one address with a JSON message or the event-type query format many booth apps use. Test buttons check your device answers.</span></li>
+<li class="flex items-start gap-2"><span><strong>Coin and bill acceptors.</strong> Pulse acceptors connected through a USB pulse board: learn the key, set the value per pulse and test it. Guests see the amount inserted, the payment timer pauses once money is in, and the session or extra copies continue by themselves when the amount is reached.</span></li>
+<li class="flex items-start gap-2"><span><strong>Prints left.</strong> DNP printers report the prints left on the roll, read from the printer while it is idle. Other printers are counted from the roll you load. It shows in Booth setup › Printing, on the home page and on Remote booths, with a low-paper warning and webhook.</span></li>
+<li class="flex items-start gap-2"><span><strong>Mark as paid.</strong> If an acceptor jams, hold the top-left corner for 3 seconds (or press Esc), enter your password and mark the payment as paid. Booths with no one onsite report a stuck payment on Remote booths, where you can mark it as paid from your phone.</span></li>
+<li class="flex items-start gap-2"><span><strong>Allow extra copies.</strong> A new switch per event lets you offer paid extra copies or one print per guest.</span></li>
+</ul>
+<h3 class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-brand"><i class="fa-solid fa-arrow-up-right-dots"></i> Improved</h3>
+<ul class="space-y-2 text-sm text-body">
+<li class="flex items-start gap-2"><span><strong>Remote booths is private to your account.</strong> Commands and live updates now travel on channels only your account can use.</span></li>
+<li class="flex items-start gap-2"><span><strong>Cash-only booths.</strong> Business mode no longer needs a QR gateway, and an event that charges guests with no way to pay won't start.</span></li>
+<li class="flex items-start gap-2"><span><strong>Fixes.</strong> Paying cash for extra copies works again, Hardware cash mode now saves, and the booth can't be reloaded or opened in developer tools from the keyboard.</span></li>
+</ul>
+</div>
+</div>
+</article>
 <article id="v0-4-30">
   <header><a href="#v0-4-30">v0.4.30</a><time>December 30, 2026</time></header>
   <div><h2>A way back from the booth</h2>
