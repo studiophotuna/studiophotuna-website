@@ -1,8 +1,8 @@
 {
   "files": {
-    "main.css": "./static/css/main.92ac9e93.css",
-    "main.js": "./static/js/main.a2f92dc5.js",
-    "static/js/319.41e0c972.chunk.js": "./static/js/319.41e0c972.chunk.js",
+    "main.css": "./static/css/main.fad9decc.css",
+    "main.js": "./static/js/main.e67273c4.js",
+    "static/js/168.17791b2f.chunk.js": "./static/js/168.17791b2f.chunk.js",
     "static/js/808.59feb6e2.chunk.js": "./static/js/808.59feb6e2.chunk.js",
     "static/js/229.6ffeb416.chunk.js": "./static/js/229.6ffeb416.chunk.js",
     "static/js/754.83b75d2d.chunk.js": "./static/js/754.83b75d2d.chunk.js",
@@ -10,7 +10,6 @@
     "static/js/731.bc634ada.chunk.js": "./static/js/731.bc634ada.chunk.js",
     "static/js/970.7814d97f.chunk.js": "./static/js/970.7814d97f.chunk.js",
     "static/js/127.14fcb48f.chunk.js": "./static/js/127.14fcb48f.chunk.js",
-    "static/js/854.da57ac9a.chunk.js": "./static/js/854.da57ac9a.chunk.js",
     "static/media/edition-fleur.png": "./static/media/edition-fleur.cbf15f570c567207fd3a.png",
     "static/media/edition-bois.png": "./static/media/edition-bois.30efaf573d4d693eb7a2.png",
     "static/media/edition-sable.png": "./static/media/edition-sable.1d9328252630765e8726.png",
@@ -185,7 +184,7 @@
     "index.html": "./index.html"
   },
   "entrypoints": [
-    "static/css/main.92ac9e93.css",
-    "static/js/main.a2f92dc5.js"
+    "static/css/main.fad9decc.css",
+    "static/js/main.e67273c4.js"
   ]
 }
